@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import shapely
 
 
 def strict_json(path):
@@ -38,6 +39,15 @@ def shortlist_table(results, roads):
     return pd.DataFrame(rows)
 
 
+def light_outline(boundary):
+    """The city boundary for the map: simplified by about 15 m, to five decimals (about 1 m)."""
+    for feature in boundary["features"]:
+        shape = shapely.from_geojson(json.dumps(feature["geometry"])).simplify(0.00015)
+        shape = shapely.transform(shape, lambda points: points.round(5))
+        feature["geometry"] = json.loads(shapely.to_geojson(shape))
+    return boundary
+
+
 def export_site(source, target, evidence):
     source, target, evidence = Path(source), Path(target), Path(evidence)
     parsed = {
@@ -61,6 +71,8 @@ def export_site(source, target, evidence):
         raise ValueError("export snapshot mismatch")
     if parsed["forward-2025.json"]["lists_from"]["snapshot_id"] != result["snapshot_id"]:
         raise ValueError("2025 check scored lists from another snapshot")
+    # The full boundary stays in exports/. The page only draws it as a thin line.
+    parsed["boundary.geojson"] = light_outline(parsed["boundary.geojson"])
     validated = {
         name: json.dumps(content, allow_nan=False, separators=(",", ":")) + "\n"
         for name, content in parsed.items()

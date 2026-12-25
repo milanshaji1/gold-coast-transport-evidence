@@ -1,6 +1,7 @@
 import {
   areaText,
   comparison,
+  escape,
   fmt,
   headline,
   headlineDetail,
@@ -8,30 +9,24 @@ import {
   intervalText,
   MANAGERS,
   managerText,
+  roadName,
   score,
   shareText,
   shortlistRows,
   summarise,
 } from "./metrics.js?v=1.2.0";
+import { createMap } from "./map.js?v=1.2.0";
 // Data files carry this file's ?v= so a cached older copy is never mixed with newer code.
 const version = new URL(import.meta.url).search;
 const $ = (id) => document.getElementById(id);
-const escape = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
-const COLOURS = { state: "#c2510f", council: "#006da3", mixed: "#7157a6" },
-  clusterColours = ["#7157a6", "#965320", "#276e48", "#a2395d", "#3466a3"];
+async function load(file) {
+  const response = await fetch(`data/${file}${version}`);
+  if (!response.ok) throw Error(`${file}: ${response.status}`);
+  return response.json();
+}
 try {
-  const [data, boundary, clusters, roads, forward] = await Promise.all(
-    ["results.json", "boundary.geojson", "clusters.geojson", "roads.json", "forward-2025.json"].map(
-      async (file) => {
-        const r = await fetch(`data/${file}${version}`);
-        if (!r.ok) throw Error(file);
-        return r.json();
-      },
-    ),
+  const [data, roads, forward] = await Promise.all(
+    ["results.json", "roads.json", "forward-2025.json"].map(load),
   );
   const params = new URLSearchParams(location.search);
   for (const [id, key] of [
@@ -55,51 +50,39 @@ try {
   )
     $("cluster").value = params.get("points");
 
-  const map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
-  const outline = L.geoJSON(boundary, {
-    interactive: false,
-    style: { color: "#4d6f7b", weight: 1.5, fill: false, dashArray: "4 3" },
-  }).addTo(map);
-  const fitCity = () => map.fitBounds(outline.getBounds(), { padding: [8, 8] });
-  map.fitBounds(outline.getBounds());
-  const cellLayer = L.layerGroup().addTo(map),
-    pointLayer = L.layerGroup().addTo(map),
-    canvas = L.canvas({ padding: 0.5 });
-  const roadName = (id) => {
-    const c = roads.cells[id];
-    return c.roads.length ? c.roads.join(" & ") : "No road recorded";
-  };
+  const nameOf = (id) => escape(roadName(roads.cells[id]));
   let selected = null,
-    polygons = {},
-    fitted = false;
+    map = null,
+    pointsFile = null;
+  try {
+    map = createMap($("map"), roads.cells, (id) => {
+      selected = id;
+      areaDetail(false);
+    });
+  } catch (error) {
+    $("map").className = "unavailable";
+    $("map").textContent = "The map could not be loaded. The table below lists the same squares.";
+    $("cluster").disabled = true;
+    console.error(error);
+  }
 
-  function drawPoints() {
-    pointLayer.clearLayers();
-    const filter = $("cluster").value;
-    if (filter === "off") return;
-    for (const f of clusters.features) {
-      const a = f.properties;
-      if (filter !== "all" && String(a.cluster) !== filter) continue;
-      const noise = a.cluster < 0,
-        [lon, lat] = f.geometry.coordinates;
-      L.circleMarker([lat, lon], {
-        renderer: canvas,
-        radius: noise ? 2.5 : 3.5,
-        weight: 0.5,
-        color: "#fff",
-        fillColor: noise ? "#596368" : clusterColours[a.cluster % clusterColours.length],
-        fillOpacity: 0.8,
-      })
-        .bindTooltip(
-          `${noise ? "Unclustered" : "Cluster " + a.cluster}: ${a.year}, ${escape(a.suburb)}`,
-        )
-        .addTo(pointLayer);
-    }
+  // Most visitors never turn the crash points on, so the file is only downloaded when asked for.
+  async function showPoints() {
+    const choice = $("cluster").value;
+    let shown = [];
+    if (choice !== "off")
+      try {
+        pointsFile ??= load("clusters.geojson");
+        shown = (await pointsFile).features.filter(
+          (f) => choice === "all" || String(f.properties.cluster) === choice,
+        );
+      } catch (error) {
+        pointsFile = null;
+        $("points-note").textContent = "The crash points could not be loaded. Please try again.";
+        console.error(error);
+      }
+    // The menu may have changed again while the file was loading.
+    if (choice === $("cluster").value) map.showPoints(shown);
   }
 
   function areaDetail(pan) {
@@ -108,17 +91,8 @@ try {
       label = $("list").value === "all" ? "Serious crashes" : "Serious crashes on these roads";
     $("area").value = selected;
     $("area-detail").innerHTML =
-      `<p class="context">Rank ${row.rank} • square ${escape(selected)}</p><h3>${escape(roadName(selected))}</h3><p class="suburbs">${escape(row.suburbs)}</p><dl><dt>${label}, 2021–2023</dt><dd>${row.train}</dd><dt>${label}, 2024</dt><dd>${row.holdout}</dd><dt>${label}, 2025</dt><dd>${row.later}</dd><dt>Road manager</dt><dd>${escape(managerText(cell))}</dd><dt>Area inside the city</dt><dd>${cell.clipped_area_km2.toFixed(2)} km²</dd></dl>${cell.state_road && cell.manager !== "council" ? `<p class="caption">State road: ${escape(cell.state_road)}.</p>` : ""}<p class="caption">Road names are the streets most often recorded for serious crashes in this square, 2021–2023.</p>`;
-    for (const [id, p] of Object.entries(polygons))
-      p.setStyle({
-        weight: id === selected ? 3 : 1,
-        color: id === selected ? "#10232b" : "#fff",
-        fillOpacity: id === selected ? 0.75 : 0.5,
-      });
-    if (pan && polygons[selected])
-      map.flyTo(polygons[selected].getBounds().getCenter(), Math.max(map.getZoom(), 14), {
-        duration: 0.6,
-      });
+      `<p class="context">Rank ${row.rank} • square ${escape(selected)}</p><h3>${nameOf(selected)}</h3><p class="suburbs">${escape(row.suburbs)}</p><dl><dt>${label}, 2021–2023</dt><dd>${row.train}</dd><dt>${label}, 2024</dt><dd>${row.holdout}</dd><dt>${label}, 2025</dt><dd>${row.later}</dd><dt>Road manager</dt><dd>${escape(managerText(cell))}</dd><dt>Area inside the city</dt><dd>${cell.clipped_area_km2.toFixed(2)} km²</dd></dl>${cell.state_road && cell.manager !== "council" ? `<p class="caption">State road: ${escape(cell.state_road)}.</p>` : ""}<p class="caption">Road names are the streets most often recorded for serious crashes in this square, 2021–2023.</p>`;
+    map?.select(selected, pan);
   }
 
   function currentRows() {
@@ -145,28 +119,13 @@ try {
     $("area").innerHTML = rows
       .map(
         (r) =>
-          `<option value="${r.cell_id}">${r.rank}. ${escape(roadName(r.cell_id))} (${escape(r.suburbs)})</option>`,
+          `<option value="${r.cell_id}">${r.rank}. ${nameOf(r.cell_id)} (${escape(r.suburbs)})</option>`,
       )
       .join("");
-    cellLayer.clearLayers();
-    polygons = {};
-    for (const r of rows) {
-      const cell = roads.cells[r.cell_id];
-      polygons[r.cell_id] = L.polygon(
-        cell.outline.map(([lon, lat]) => [lat, lon]),
-        { color: "#fff", weight: 1, fillColor: COLOURS[cell.manager], fillOpacity: 0.5 },
-      )
-        .bindTooltip(`${r.rank}. ${escape(roadName(r.cell_id))}`)
-        .on("click", () => {
-          selected = r.cell_id;
-          areaDetail(false);
-        })
-        .addTo(cellLayer);
-    }
     $("shortlist-rows").innerHTML = rows
       .map(
         (r) =>
-          `<tr><td>${r.rank}</td><td><button class="area-link" data-cell="${r.cell_id}">${escape(roadName(r.cell_id))}</button><small>${escape(r.suburbs)} • ${r.cell_id}</small></td><td>${escape(MANAGERS[roads.cells[r.cell_id].manager])}</td><td class="num">${r.train}</td><td class="num">${r.holdout}</td><td class="num">${r.later}</td></tr>`,
+          `<tr><td>${r.rank}</td><td><button class="area-link" data-cell="${r.cell_id}">${nameOf(r.cell_id)}</button><small>${escape(r.suburbs)} • ${r.cell_id}</small></td><td>${escape(MANAGERS[roads.cells[r.cell_id].manager])}</td><td class="num">${r.train}</td><td class="num">${r.holdout}</td><td class="num">${r.later}</td></tr>`,
       )
       .join("");
     const years = ["2024", "2025"].map((year) => score(forward, list, k, year)),
@@ -184,15 +143,8 @@ try {
           ? `The ${k} squares cover ${share.toFixed(2)}% of the city. ${areaText(first, later, roads.active_squares)}`
           : `The original top ${k} caught ${first.caught_by_all} of them in 2024 and ${later.caught_by_all} in 2025.`
       }</p>`;
-    drawPoints();
+    map?.showSquares(rows);
     areaDetail(false);
-    if (!fitted) {
-      map.fitBounds(
-        cellLayer.getLayers().reduce((b, l) => b.extend(l.getBounds()), L.latLngBounds([])),
-        { padding: [30, 30] },
-      );
-      fitted = true;
-    }
   }
 
   function descriptive() {
@@ -273,8 +225,9 @@ try {
         `<tr><td>${s.list === "council" ? "Council roads" : "State-controlled roads"}</td><td>${s.period}</td><td class="num">${s.serious_crashes}</td><td class="num">${s.caught_by_all}</td><td class="num">${s.caught}</td></tr>`,
     )
     .join("");
+  const clustered = data.clusters.clusters.reduce((sum, c) => sum + c.events, 0);
   $("cluster-summary").textContent =
-    `${clusters.features.length} serious crashes with coordinates in 2021–2023: ${data.clusters.clusters.length} clusters and ${data.clusters.noise_events} unclustered crashes. Clusters do not change the count shortlist.`;
+    `${fmt(clustered + data.clusters.noise_events)} serious crashes with coordinates in 2021–2023: ${data.clusters.clusters.length} clusters and ${data.clusters.noise_events} unclustered crashes. Clusters do not change the count shortlist.`;
   $("cluster-rows").innerHTML =
     data.clusters.clusters
       .map(
@@ -308,24 +261,30 @@ try {
 
   $("list").addEventListener("change", showShortlist);
   $("budget").addEventListener("change", showShortlist);
-  $("cluster").addEventListener("change", drawPoints);
+  $("cluster").addEventListener("change", showPoints);
   $("area").addEventListener("change", () => {
     selected = $("area").value;
     areaDetail(true);
   });
-  $("reset-view").addEventListener("click", fitCity);
   ["year", "severity"].forEach((id) => $(id).addEventListener("change", descriptive));
   document.addEventListener("click", (e) => {
     const target = e.target.closest("button[data-cell]");
     if (target) {
       selected = target.dataset.cell;
       areaDetail(true);
-      $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      $(map ? "map" : "area-detail").scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
   $("status").textContent = "Data loaded • 2020–2025 • Queensland Government open data";
   showShortlist();
   descriptive();
+  if (map) {
+    showPoints();
+    load("boundary.geojson").then((boundary) => {
+      $("reset-view").addEventListener("click", map.showCity(boundary));
+      $("reset-view").hidden = false;
+    }, console.error);
+  }
 } catch (error) {
   $("status").className = "error";
   $("status").textContent =

@@ -175,7 +175,13 @@ def test_site_copies_of_the_brief_are_up_to_date():
 
 @pytest.mark.parametrize(
     "name",
-    ["site/index.html", "site/app.js", "scripts/render_brief.py", "site/decision-brief.html"],
+    [
+        "site/index.html",
+        "site/app.js",
+        "site/map.js",
+        "scripts/render_brief.py",
+        "site/decision-brief.html",
+    ],
 )
 def test_page_files_carry_the_project_version(name):
     """Browsers cache these files, so a stale ?v= can mix old scripts with new data."""

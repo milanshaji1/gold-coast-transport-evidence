@@ -1,4 +1,10 @@
 export const fmt = (n) => Number(n).toLocaleString("en-AU");
+export const escape = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+export const roadName = (cell) => cell.roads.join(" & ") || "No road recorded";
 export function summarise(rows, year = "All", severity = "All") {
   return rows
     .filter(

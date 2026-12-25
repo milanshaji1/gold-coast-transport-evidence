@@ -46,7 +46,7 @@ The source published July to December 2025 in November 2026, after these lists w
 
 ## Tools
 
-Python (pandas, GeoPandas, scikit-learn, SciPy), DuckDB and SQL, BigQuery for an independent spatial check, a [Power BI report](docs/platforms.md#power-bi) on a star schema with DAX measures, and a static dashboard (JavaScript and Leaflet, hosted on GitHub Pages). Tested with pytest and Node, formatted with ruff and Prettier, and checked in GitHub Actions on every push. A small read-only [MCP server](docs/mcp-tools.md) also lets AI tools query the results.
+Python (pandas, GeoPandas, scikit-learn, SciPy), DuckDB and SQL, BigQuery for an independent spatial check, a [Power BI report](docs/platforms.md#power-bi) on a star schema with DAX measures, and a static dashboard (JavaScript and Leaflet, hosted on GitHub Pages). Tested with pytest, Node and headless Chrome, formatted with ruff and Prettier, and checked in GitHub Actions on every push. A small read-only [MCP server](docs/mcp-tools.md) also lets AI tools query the results.
 
 ## How it works
 
@@ -69,8 +69,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check .
-node --test site/metrics.test.js
+node --test "site/*.test.js" "tests/*.test.mjs"
 ```
+
+The dashboard tests open the page in Chrome. They are skipped if Chrome isn't installed.
 
 To rebuild every result from the original data, download `transport-inputs-8c293a52745057c4.tar.gz` from the [release](https://github.com/milanshaji1/gold-coast-transport-evidence/releases/tag/v1.0.0), check its SHA-256 against `evidence/release.json`, then:
 
@@ -118,6 +120,6 @@ If the source has changed since the published check, this stops instead of repla
 
 ## Data and licence
 
-The code is released under the [MIT licence](LICENSE). Crash and boundary data © State of Queensland, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); source links and hashes are in `evidence/source-manifest.json` and `evidence/forward-2025-manifest.json`. This is an independent project, not commissioned or endorsed by the City of Gold Coast or TMR.
+The code is released under the [MIT licence](LICENSE). Crash and boundary data © State of Queensland, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); source links and hashes are in `evidence/source-manifest.json` and `evidence/forward-2025-manifest.json`. The map uses [Leaflet](https://leafletjs.com) 1.9.4, kept in `site/vendor/` with its BSD-2-Clause licence, and street map images © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. This is an independent project, not commissioned or endorsed by the City of Gold Coast or TMR.
 
 Built by [Milan Shaji](https://milanshaji.com), with AI coding assistance.

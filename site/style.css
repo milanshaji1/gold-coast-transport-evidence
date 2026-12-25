@@ -6,6 +6,11 @@
   --muted: #48616c;
   --violet: #7157a6;
   --ochre: #8a5c16;
+  /* Kept apart in lightness as well as hue, for colour-blind readers. */
+  --state: #c2510f;
+  --council: #006da3;
+  --mixed: #43256b;
+  --outline: #10232b;
 }
 * {
   box-sizing: border-box;
@@ -185,6 +190,40 @@ select {
 .leaflet-tile-pane {
   filter: grayscale(0.75) brightness(1.04) contrast(0.92);
 }
+/* Between whole zoom levels, white lines show where map tiles meet. Overlapping them by 1 px
+   and painting them normally hides the lines. Leaflet sets the size inline. */
+.leaflet-container img.leaflet-tile {
+  width: 257px !important;
+  height: 257px !important;
+  mix-blend-mode: normal;
+}
+#map.unavailable {
+  height: auto;
+  padding: 24px;
+}
+#map.unavailable ~ * {
+  display: none;
+}
+/* Squares on the map. These rules win over the attributes Leaflet sets. */
+.square {
+  stroke: var(--outline);
+  stroke-width: 1;
+  fill-opacity: 0.75;
+}
+.square.state {
+  fill: var(--state);
+}
+.square.council {
+  fill: var(--council);
+}
+.square.mixed {
+  fill: var(--mixed);
+}
+/* The fill is painted over the inner half of the outline, so a small square keeps its colour. */
+.square.selected {
+  stroke-width: 4;
+  paint-order: stroke;
+}
 .legend {
   display: flex;
   gap: 8px 20px;
@@ -204,14 +243,19 @@ select {
   display: inline-block;
   opacity: 0.8;
 }
+.swatch.state,
+.swatch.council,
+.swatch.mixed {
+  border: 1px solid var(--outline);
+}
 .swatch.state {
-  background: #c2510f;
+  background: var(--state);
 }
 .swatch.council {
-  background: var(--blue);
+  background: var(--council);
 }
 .swatch.mixed {
-  background: var(--violet);
+  background: var(--mixed);
 }
 .text-button {
   border: 0;
@@ -253,6 +297,20 @@ select {
 }
 .capture strong {
   font-size: 30px;
+}
+/* Beside the map, the result for the whole list comes before the details of one square. */
+@media (min-width: 801px) {
+  .area-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .capture {
+    order: -1;
+    padding: 0 0 6px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0 0 24px;
+  }
 }
 .caution {
   border-left: 3px solid var(--ochre);
@@ -501,7 +559,8 @@ footer {
     padding: 18px 22px;
   }
   nav {
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 8px 18px;
   }
   main {
     padding: 0 22px;
@@ -514,7 +573,19 @@ footer {
   .map-layout,
   .later-layout,
   .quality-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  th,
+  td,
+  .scores th,
+  .scores td {
+    padding-inline: 5px;
+  }
+  tr > :first-child {
+    padding-left: 0;
+  }
+  tr > :last-child {
+    padding-right: 0;
   }
   .section-heading {
     align-items: flex-start;
@@ -548,6 +619,14 @@ footer {
   }
   footer {
     flex-direction: column;
+  }
+}
+.touch-only {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch-only {
+    display: inline;
   }
 }
 @media (prefers-reduced-motion: reduce) {

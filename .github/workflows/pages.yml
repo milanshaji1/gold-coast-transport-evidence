@@ -27,13 +27,14 @@ jobs:
           ruff format --check .
           ruff check .
       - name: Check dashboard formatting
-        run: npx --yes prettier@3.9.9 --check site
+        run: npx --yes prettier@3.9.9 --check site "{scripts,tests}/*.mjs"
       - name: Python tests
         run: python -m pytest -q
       - name: JavaScript tests
         run: |
-          node --test site/metrics.test.js
           node --check site/app.js
+          node --check site/map.js
+          node --test "site/*.test.js" "tests/*.test.mjs"
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

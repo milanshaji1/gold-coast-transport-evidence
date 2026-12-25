@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import geopandas as gpd
 import pandas as pd
 import pytest
 
@@ -55,6 +56,16 @@ def test_export_preserves_canonical_counts_and_rejects_nan(tmp_path):
     (source / "results.json").write_text('{"x": NaN}')
     with pytest.raises(ValueError):
         export_site(source, tmp_path / "bad", evidence)
+
+
+def test_the_site_gets_a_light_city_outline_close_to_the_real_one():
+    root = Path(__file__).resolve().parents[1]
+    full, light = (
+        gpd.read_file(root / folder / "boundary.geojson").to_crs(7856).geometry.iloc[0].exterior
+        for folder in ("exports", "site/data")
+    )
+    assert len(light.coords) < len(full.coords) / 5
+    assert full.hausdorff_distance(light) < 20
 
 
 def test_real_snapshot_exports_reconcile_with_independent_curated_event_counts():

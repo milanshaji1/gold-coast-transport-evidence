@@ -11,7 +11,8 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 - **Test-year leak:** a small fixture puts all of 2024's serious crashes in a square that was quiet before. That may change the score, but not the DBSCAN settings or the ranking. The years in the code must also match `evidence/freeze.json`.
 - **Published numbers:** the 2024 ranking, scores, road-manager lists and area figures are recomputed from the CSV files in `exports/`. Every "55 of 695", percentage and "times" in the README, the dashboard page, the brief and these notes must match a value in the data files.
 - **SQL check:** `sql/headline_check.sql` works out the 2024 and 2025 results again in DuckDB from the same CSV files.
-- **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists.
+- **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists. Another test checks that the three road-manager colours stay apart for readers with red-green colour blindness.
+- **Dashboard tests in Chrome:** the real page is opened at desktop and phone sizes. Every square on every list must be in view, a phone must be able to scroll past the map and pick a square, and the results must still show when the map or one of its layers can't load.
 - **2025 check:** every published 2025 count, percentage, interval and p value is recomputed from `evidence/forward-2025-crashes.csv`, and the scored squares must be the frozen lists.
 - **Full-data test:** one test reconciles the real snapshot (8,142 crashes, 3,407 serious crashes, 4,079 people killed or hospitalised). It runs only when the frozen data has been downloaded, so CI never fetches changing external data.
 
@@ -51,6 +52,17 @@ None of these fixes changed a method, a setting, the 2024 test year or a result.
 - The 2025 figures come from a file the publisher still calls preliminary for its latest 12 months. January to June 2025 was already in the frozen snapshot, so only July to December was unseen when the lists were released.
 
 ## Dashboard checks
+
+**25 December 2026, version 1.2.0** (local copy of `site/`, headless Chrome; the tests above now repeat most of this):
+
+- The map library is kept in this repository instead of being loaded from another site. If it fails to load, the text, menus and tables still work.
+- Changing the list or the number of squares now zooms the map to fit them. Before, some squares could be off the map, and some sat under the zoom buttons.
+- On a phone, one finger scrolls the page and two move the map. The first tap zooms in and the next one picks a square, because the squares start out smaller than a fingertip.
+- The city outline the page downloads now has about a seventh of the points. It stays within 17 m of the full outline, which is still in `exports/`.
+- The page has no sideways scroll at 320, 390, 768 and 1440 px wide.
+- Phone sizes and touch were simulated on a computer, not tried on a real phone. Only Chrome was used.
+
+`node scripts/page_images.mjs` retakes the README picture and the one shown with shared links.
 
 **6 October 2026, version 1.1.0** (local copy of `site/`, Chrome):
 

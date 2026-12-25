@@ -4,6 +4,25 @@ import re
 from html import escape
 from pathlib import Path
 
+SITE = "https://milanshaji.com/gold-coast-transport-evidence/"
+DESCRIPTION = (
+    "A short brief on the top 20 crash squares on the Gold Coast: who manages the roads, and "
+    "how the list held up in 2024 and 2025. By Milan Shaji."
+)
+SHARE_TAGS = f"""<meta name="description" content="{DESCRIPTION}">
+<link rel="canonical" href="{SITE}decision-brief.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{SITE}decision-brief.html">
+<meta property="og:title" content="Where should road-safety investigation start on the Gold Coast?">
+<meta property="og:description" content="{DESCRIPTION}">
+<meta property="og:image" content="{SITE}share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The main result beside a map of the top 20 crash squares on the Gold Coast">
+<meta name="twitter:card" content="summary_large_image">
+"""
+
 
 def inline(text):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(text))
@@ -39,7 +58,9 @@ def render(source):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Decision brief | Gold Coast serious crash hotspots</title>
 <meta name="author" content="Milan Shaji">
-<link rel="stylesheet" href="style.css?v=1.2.0">
+"""
+        + SHARE_TAGS
+        + """<link rel="stylesheet" href="style.css?v=1.2.0">
 <style>.brief{max-width:900px;margin:auto;padding:42px 0}.brief h1{max-width:none;font-size:clamp(32px,4vw,52px)}.brief p{max-width:none}.brief table{min-width:620px}.brief .table-wrap{margin:28px 0}</style>
 </head><body><header><a class="brand" href="index.html">Gold Coast crash hotspots</a>
 <a href="index.html#shortlist">Back to the dashboard</a><a class="byline" href="https://milanshaji.com">By Milan Shaji</a></header>
