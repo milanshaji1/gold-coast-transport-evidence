@@ -18,7 +18,7 @@ If the City of Gold Coast could only investigate a handful of places for road sa
 
 ## What I found
 
-- **A small area holds a lot of the harm.** The top 20 squares cover 0.35% of the city but held **55 of 695** serious crashes in 2024 (7.9%). If crashes were spread evenly by area, that space would hold about 2.4, so the shortlist catches about 23 times its share.
+- **A small area holds a lot of the harm.** The top 20 squares cover 0.35% of the city but held **55 of 695** serious crashes in 2024 (7.9%). By area, that is about 23 times its share: spread evenly over the city, the same space would hold about 2.4. The boundary also takes in open water and national park, so there is a stricter comparison. Against only the 1,269 squares that had any casualty crash in 2020–2023, it is about 5 times.
 - **Clustering didn't help.** DBSCAN caught 54 of 695. The difference is too small to matter, so the simpler count method stays.
 - **Most hotspots are on state roads.** 14 of the top 20 squares are mostly on state-controlled roads, nine of them on the Pacific Motorway (M1). TMR manages those, not the City. A separate council-roads shortlist caught **40 of 384** serious crashes on council roads in 2024, against 24 for the combined list. (This split was added after the 2024 check, so it doesn't change the original result.)
 - **Limits.** Most serious crashes still happen outside any shortlist, and without traffic volumes the counts can't say which road is riskiest per trip.

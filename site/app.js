@@ -1,6 +1,13 @@
-import { summarise, comparison, MANAGERS, managerText, shortlistRows } from "./metrics.js";
-const $ = (id) => document.getElementById(id),
-  fmt = (n) => Number(n).toLocaleString("en-AU");
+import {
+  areaText,
+  comparison,
+  fmt,
+  MANAGERS,
+  managerText,
+  shortlistRows,
+  summarise,
+} from "./metrics.js";
+const $ = (id) => document.getElementById(id);
 const escape = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -156,7 +163,7 @@ try {
       const b = comparison(data.evaluation, k, "count"),
         c = roads.concentration.find((x) => x.k === k);
       $("capture-summary").innerHTML =
-        `<strong>${b.numerator} / ${b.denominator}</strong><p>2024 serious crashes inside these ${k} squares (${b.capture_pct.toFixed(1)}%).</p><p class="caption">The ${k} squares cover ${c.area_share_pct.toFixed(2)}% of the city, so they hold about ${Math.round(c.times_city_average)} times their share of serious crashes. Spread evenly by area, they would hold about ${c.expected_if_spread_by_area.toFixed(1)}.</p>`;
+        `<strong>${b.numerator} / ${b.denominator}</strong><p>2024 serious crashes inside these ${k} squares (${b.capture_pct.toFixed(1)}%).</p><p class="caption">The ${k} squares cover ${c.area_share_pct.toFixed(2)}% of the city. ${areaText(c, roads.active_squares)}</p>`;
     } else {
       const m = roads.by_manager.find((x) => x.manager === list),
         b = m.budgets.find((x) => x.k === k),
@@ -207,7 +214,7 @@ try {
   $("headline").textContent =
     `20 squares, ${conc.area_share_pct.toFixed(2)}% of the city, held ${count20.capture_pct.toFixed(1)}% of 2024's serious crashes.`;
   $("headline-detail").textContent =
-    `That is about ${Math.round(conc.times_city_average)} times the city average. Clustering caught ${density20.numerator} of ${density20.denominator} against ${count20.numerator} for simple counts, so the simpler method stays. ${mg.shortlist_cells.state} of the 20 squares are mostly on state-controlled roads, mainly the Pacific Motorway.`;
+    `${areaText(conc, roads.active_squares)} Clustering caught ${density20.numerator} of ${density20.denominator} against ${count20.numerator} for simple counts, so the simpler method stays. ${mg.shortlist_cells.state} of the 20 squares are mostly on state-controlled roads, mainly the Pacific Motorway.`;
   $("manager-stats").innerHTML = [
     [`${mg.shortlist_cells.state} of 20`, "top squares are mostly on state-controlled roads"],
     [

@@ -1,3 +1,4 @@
+export const fmt = (n) => Number(n).toLocaleString("en-AU");
 export function summarise(rows, year = "All", severity = "All") {
   return rows
     .filter(
@@ -16,6 +17,12 @@ export function summarise(rows, year = "All", severity = "All") {
 }
 export function comparison(rows, k, method) {
   return rows.find((r) => r.k === Number(k) && r.method === method) || null;
+}
+// The boundary takes in open water and national park, so the multiple by area is never shown
+// without the comparison against squares that had any crash.
+export function areaText(row, active) {
+  const [from, to] = active.years;
+  return `By area, that is about ${Math.round(row.times_city_average)} times the city average. Against only the ${fmt(active.squares)} squares that had any casualty crash in ${from}–${to}, it is about ${Math.round(row.times_active_average)} times.`;
 }
 export const MANAGERS = { state: "State-controlled (TMR)", council: "Council", mixed: "Mixed" };
 export function managerText(cell) {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { summarise, comparison, managerText, shortlistRows } from "./metrics.js";
+import { summarise, comparison, managerText, shortlistRows, areaText } from "./metrics.js";
 test("filters retain the distinction between crashes and casualties", () => {
   const rows = [
     { year: 2024, severity: "Fatal", crashes: 2, serious_crashes: 2, serious_casualties: 3 },
@@ -56,4 +56,12 @@ test("council list uses council-road counts, the original list keeps the frozen 
     { rank: 1, cell_id: "b", train: 4, holdout: 1, suburbs: "Southport" },
   ]);
   assert.throws(() => shortlistRows(results, roads, "other", 20));
+});
+test("the area multiple says it is by area and gives the stricter comparison", () => {
+  const row = { times_city_average: 22.56, times_active_average: 5.07 },
+    active = { squares: 1269, years: [2020, 2023] };
+  assert.equal(
+    areaText(row, active),
+    "By area, that is about 23 times the city average. Against only the 1,269 squares that had any casualty crash in 2020–2023, it is about 5 times.",
+  );
 });
