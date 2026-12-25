@@ -9,6 +9,7 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 - **Formatting and lint:** `ruff format --check`, `ruff check` and Prettier keep the Python and dashboard code in one readable style.
 - **Python tests (pytest):** small hand-checked fixtures for pagination, row validation, duplicates, grid edges, map projection, ranking ties, capture counts, the uncertainty model, exports, road context and the MCP tool limits.
 - **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists.
+- **2025 check:** every published 2025 count, percentage, interval and p value is recomputed from `evidence/forward-2025-crashes.csv`, and the scored squares must be the frozen lists.
 - **Full-data test:** one test reconciles the real snapshot (8,142 crashes, 3,407 serious crashes, 4,079 people killed or hospitalised). It runs only when the frozen data has been downloaded, so CI never fetches changing external data.
 
 ## How rebuilds are protected
@@ -42,6 +43,7 @@ None of these fixes changed a method, a setting, the 2024 test year or a result.
 - The original download was a single pass. Its raw bytes, hashes and row counts are kept, but a second pass can't be done retroactively. Downloading again would create a new snapshot.
 - The MCP tool score is 29/30 with a corrected scorer. The original 17/30 scoring is kept next to it (see [MCP tools](mcp-tools.md)).
 - The road-manager breakdown and the area-concentration figures (`exports/roads.json`) were added after the 2024 evaluation. They describe the frozen shortlist and don't change it.
+- The 2025 figures come from a file the publisher still calls preliminary for its latest 12 months. January to June 2025 was already in the frozen snapshot, so only July to December was unseen when the lists were released.
 
 ## Dashboard checks
 

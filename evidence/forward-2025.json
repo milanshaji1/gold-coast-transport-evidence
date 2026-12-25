@@ -1,0 +1,1039 @@
+{
+  "by_year": [
+    {
+      "serious_crashes": 626,
+      "top20_serious": 57,
+      "used_to_rank": false,
+      "year": 2020
+    },
+    {
+      "serious_crashes": 698,
+      "top20_serious": 69,
+      "used_to_rank": true,
+      "year": 2021
+    },
+    {
+      "serious_crashes": 694,
+      "top20_serious": 67,
+      "used_to_rank": true,
+      "year": 2022
+    },
+    {
+      "serious_crashes": 694,
+      "top20_serious": 78,
+      "used_to_rank": true,
+      "year": 2023
+    },
+    {
+      "serious_crashes": 695,
+      "top20_serious": 55,
+      "used_to_rank": false,
+      "year": 2024
+    },
+    {
+      "serious_crashes": 661,
+      "top20_serious": 40,
+      "used_to_rank": false,
+      "year": 2025
+    }
+  ],
+  "change_from_2024": [
+    {
+      "k": 10,
+      "list": "all",
+      "p_value": 0.6803417423166633
+    },
+    {
+      "k": 20,
+      "list": "all",
+      "p_value": 0.20174301310362636
+    },
+    {
+      "k": 40,
+      "list": "all",
+      "p_value": 0.6705033288648257
+    },
+    {
+      "k": 10,
+      "list": "council",
+      "p_value": 0.760633549849404
+    },
+    {
+      "k": 20,
+      "list": "council",
+      "p_value": 1.0
+    },
+    {
+      "k": 40,
+      "list": "council",
+      "p_value": 0.8363902213386187
+    },
+    {
+      "k": 10,
+      "list": "state",
+      "p_value": 0.6198585993253066
+    },
+    {
+      "k": 20,
+      "list": "state",
+      "p_value": 0.9001523678395704
+    },
+    {
+      "k": 40,
+      "list": "state",
+      "p_value": 0.6925059197899666
+    }
+  ],
+  "crashes": {
+    "casualty_crashes": 1638,
+    "missing_coordinates": 0,
+    "serious_by_road_manager": {
+      "council": 365,
+      "not_coded": 1,
+      "state": 295
+    },
+    "serious_crashes": 661,
+    "serious_outside_grid": 0
+  },
+  "lists_from": {
+    "snapshot_id": "8c293a52745057c4",
+    "training_years": [
+      2021,
+      2023
+    ]
+  },
+  "note": "The frozen lists, unchanged, scored on a later year. The 2024 result in evidence/results.json stays the main test.",
+  "revision_2024": {
+    "casualty_crashes": {
+      "frozen": 1688,
+      "now": 1695
+    },
+    "caught_now": {
+      "10": 30,
+      "20": 55,
+      "40": 82
+    },
+    "serious_crashes": {
+      "frozen": 695,
+      "now": 698
+    }
+  },
+  "scores": [
+    {
+      "caught": 30,
+      "caught_by_all": 30,
+      "high_pct": 6.095210802914383,
+      "k": 10,
+      "list": "all",
+      "low_pct": 3.040117105138982,
+      "period": "2024",
+      "serious_crashes": 695,
+      "share_pct": 4.316546762589928,
+      "times_active_average": 5.4698510936302265,
+      "times_city_average": 24.33190088159726
+    },
+    {
+      "caught": 25,
+      "caught_by_all": 25,
+      "high_pct": 5.523640949146186,
+      "k": 10,
+      "list": "all",
+      "low_pct": 2.5747497433053548,
+      "period": "2025",
+      "serious_crashes": 661,
+      "share_pct": 3.7821482602118004,
+      "times_active_average": 4.792670839728956,
+      "times_city_average": 21.319555109316816
+    },
+    {
+      "caught": 12,
+      "caught_by_all": 12,
+      "high_pct": 6.210557188811938,
+      "k": 10,
+      "list": "all",
+      "low_pct": 2.0795029242126084,
+      "period": "2025-h2",
+      "serious_crashes": 332,
+      "share_pct": 3.6144578313253013,
+      "times_active_average": 4.5801765181602505,
+      "times_city_average": 20.374302545433853
+    },
+    {
+      "caught": 55,
+      "caught_by_all": 55,
+      "high_pct": 5.242328092835101,
+      "k": 10,
+      "list": "all",
+      "low_pct": 3.12934333123089,
+      "period": "both",
+      "serious_crashes": 1356,
+      "share_pct": 4.056047197640118,
+      "times_active_average": 5.139750689626731,
+      "times_city_average": 22.863493392307163
+    },
+    {
+      "caught": 55,
+      "caught_by_all": 55,
+      "high_pct": 10.159791707689294,
+      "k": 20,
+      "list": "all",
+      "low_pct": 6.1302347902811265,
+      "period": "2024",
+      "serious_crashes": 695,
+      "share_pct": 7.913669064748201,
+      "times_active_average": 5.072239321098584,
+      "times_city_average": 22.563178100484908
+    },
+    {
+      "caught": 40,
+      "caught_by_all": 40,
+      "high_pct": 8.13551383011971,
+      "k": 20,
+      "list": "all",
+      "low_pct": 4.475230838152541,
+      "period": "2025",
+      "serious_crashes": 661,
+      "share_pct": 6.05143721633888,
+      "times_active_average": 3.8786481399130968,
+      "times_city_average": 17.25364739907799
+    },
+    {
+      "caught": 20,
+      "caught_by_all": 20,
+      "high_pct": 9.121036677487204,
+      "k": 20,
+      "list": "all",
+      "low_pct": 3.933176156938667,
+      "period": "2025-h2",
+      "serious_crashes": 332,
+      "share_pct": 6.024096385542169,
+      "times_active_average": 3.8611241272327668,
+      "times_city_average": 17.175694172877343
+    },
+    {
+      "caught": 95,
+      "caught_by_all": 95,
+      "high_pct": 8.489417841947159,
+      "k": 20,
+      "list": "all",
+      "low_pct": 5.765292334987789,
+      "period": "both",
+      "serious_crashes": 1356,
+      "share_pct": 7.005899705014749,
+      "times_active_average": 4.490407631744891,
+      "times_city_average": 19.974977662704696
+    },
+    {
+      "caught": 82,
+      "caught_by_all": 82,
+      "high_pct": 14.409475461274198,
+      "k": 40,
+      "list": "all",
+      "low_pct": 9.607625513806644,
+      "period": "2024",
+      "serious_crashes": 695,
+      "share_pct": 11.798561151079136,
+      "times_active_average": 3.726702302591857,
+      "times_city_average": 16.577736667727898
+    },
+    {
+      "caught": 73,
+      "caught_by_all": 73,
+      "high_pct": 13.662096860921293,
+      "k": 40,
+      "list": "all",
+      "low_pct": 8.875826554156518,
+      "period": "2025",
+      "serious_crashes": 661,
+      "share_pct": 11.043872919818456,
+      "times_active_average": 3.4883259164237086,
+      "times_city_average": 15.517351201748548
+    },
+    {
+      "caught": 39,
+      "caught_by_all": 39,
+      "high_pct": 15.655795039557216,
+      "k": 40,
+      "list": "all",
+      "low_pct": 8.713280508196794,
+      "period": "2025-h2",
+      "serious_crashes": 332,
+      "share_pct": 11.74698795180723,
+      "times_active_average": 3.7104123535025084,
+      "times_city_average": 16.50527300832959
+    },
+    {
+      "caught": 155,
+      "caught_by_all": 155,
+      "high_pct": 13.234288361808005,
+      "k": 40,
+      "list": "all",
+      "low_pct": 9.84497994443038,
+      "period": "both",
+      "serious_crashes": 1356,
+      "share_pct": 11.430678466076696,
+      "times_active_average": 3.6105026040246404,
+      "times_city_average": 16.060837852822036
+    },
+    {
+      "caught": 22,
+      "caught_by_all": 13,
+      "high_pct": 8.521747399501415,
+      "k": 10,
+      "list": "council",
+      "low_pct": 3.8135658406470734,
+      "period": "2024",
+      "serious_crashes": 384,
+      "share_pct": 5.729166666666667
+    },
+    {
+      "caught": 23,
+      "caught_by_all": 8,
+      "high_pct": 9.27768195060426,
+      "k": 10,
+      "list": "council",
+      "low_pct": 4.235294323823633,
+      "period": "2025",
+      "serious_crashes": 365,
+      "share_pct": 6.301369863013699
+    },
+    {
+      "caught": 14,
+      "caught_by_all": 6,
+      "high_pct": 12.563245551403607,
+      "k": 10,
+      "list": "council",
+      "low_pct": 4.663116447601177,
+      "period": "2025-h2",
+      "serious_crashes": 181,
+      "share_pct": 7.734806629834254
+    },
+    {
+      "caught": 45,
+      "caught_by_all": 21,
+      "high_pct": 7.944752064268629,
+      "k": 10,
+      "list": "council",
+      "low_pct": 4.520217514810378,
+      "period": "both",
+      "serious_crashes": 749,
+      "share_pct": 6.008010680907877
+    },
+    {
+      "caught": 40,
+      "caught_by_all": 24,
+      "high_pct": 13.87408187204183,
+      "k": 20,
+      "list": "council",
+      "low_pct": 7.743374672090936,
+      "period": "2024",
+      "serious_crashes": 384,
+      "share_pct": 10.416666666666666
+    },
+    {
+      "caught": 38,
+      "caught_by_all": 19,
+      "high_pct": 13.967174034665852,
+      "k": 20,
+      "list": "council",
+      "low_pct": 7.679378138718665,
+      "period": "2025",
+      "serious_crashes": 365,
+      "share_pct": 10.41095890410959
+    },
+    {
+      "caught": 25,
+      "caught_by_all": 13,
+      "high_pct": 19.59472109164065,
+      "k": 20,
+      "list": "council",
+      "low_pct": 9.533732646069328,
+      "period": "2025-h2",
+      "serious_crashes": 181,
+      "share_pct": 13.812154696132596
+    },
+    {
+      "caught": 78,
+      "caught_by_all": 43,
+      "high_pct": 12.807048864973467,
+      "k": 20,
+      "list": "council",
+      "low_pct": 8.424706765366215,
+      "period": "both",
+      "serious_crashes": 749,
+      "share_pct": 10.413885180240321
+    },
+    {
+      "caught": 57,
+      "caught_by_all": 32,
+      "high_pct": 18.74740745615226,
+      "k": 40,
+      "list": "council",
+      "low_pct": 11.63651776396566,
+      "period": "2024",
+      "serious_crashes": 384,
+      "share_pct": 14.84375
+    },
+    {
+      "caught": 52,
+      "caught_by_all": 29,
+      "high_pct": 18.205378307207663,
+      "k": 40,
+      "list": "council",
+      "low_pct": 11.032511371869703,
+      "period": "2025",
+      "serious_crashes": 365,
+      "share_pct": 14.246575342465754
+    },
+    {
+      "caught": 32,
+      "caught_by_all": 19,
+      "high_pct": 23.891809416035017,
+      "k": 40,
+      "list": "council",
+      "low_pct": 12.810702700850992,
+      "period": "2025-h2",
+      "serious_crashes": 181,
+      "share_pct": 17.679558011049725
+    },
+    {
+      "caught": 109,
+      "caught_by_all": 61,
+      "high_pct": 17.25903572010699,
+      "k": 40,
+      "list": "council",
+      "low_pct": 12.208185594750299,
+      "period": "both",
+      "serious_crashes": 749,
+      "share_pct": 14.552736982643525
+    },
+    {
+      "caught": 22,
+      "caught_by_all": 17,
+      "high_pct": 10.477786680852962,
+      "k": 10,
+      "list": "state",
+      "low_pct": 4.717625956318307,
+      "period": "2024",
+      "serious_crashes": 311,
+      "share_pct": 7.07395498392283
+    },
+    {
+      "caught": 17,
+      "caught_by_all": 17,
+      "high_pct": 9.033980889881896,
+      "k": 10,
+      "list": "state",
+      "low_pct": 3.628739661017011,
+      "period": "2025",
+      "serious_crashes": 295,
+      "share_pct": 5.762711864406779
+    },
+    {
+      "caught": 7,
+      "caught_by_all": 6,
+      "high_pct": 9.258960897513289,
+      "k": 10,
+      "list": "state",
+      "low_pct": 2.263443345238308,
+      "period": "2025-h2",
+      "serious_crashes": 151,
+      "share_pct": 4.635761589403973
+    },
+    {
+      "caught": 39,
+      "caught_by_all": 34,
+      "high_pct": 8.676858207204303,
+      "k": 10,
+      "list": "state",
+      "low_pct": 4.743262323623234,
+      "period": "both",
+      "serious_crashes": 606,
+      "share_pct": 6.435643564356436
+    },
+    {
+      "caught": 36,
+      "caught_by_all": 31,
+      "high_pct": 15.60929267030337,
+      "k": 20,
+      "list": "state",
+      "low_pct": 8.479484933756304,
+      "period": "2024",
+      "serious_crashes": 311,
+      "share_pct": 11.57556270096463
+    },
+    {
+      "caught": 36,
+      "caught_by_all": 21,
+      "high_pct": 16.432050501271828,
+      "k": 20,
+      "list": "state",
+      "low_pct": 8.946442536469384,
+      "period": "2025",
+      "serious_crashes": 295,
+      "share_pct": 12.203389830508474
+    },
+    {
+      "caught": 17,
+      "caught_by_all": 7,
+      "high_pct": 17.289916512782234,
+      "k": 20,
+      "list": "state",
+      "low_pct": 7.148925066793946,
+      "period": "2025-h2",
+      "serious_crashes": 151,
+      "share_pct": 11.258278145695364
+    },
+    {
+      "caught": 72,
+      "caught_by_all": 52,
+      "high_pct": 14.700556082195051,
+      "k": 20,
+      "list": "state",
+      "low_pct": 9.542049382279044,
+      "period": "both",
+      "serious_crashes": 606,
+      "share_pct": 11.881188118811881
+    },
+    {
+      "caught": 69,
+      "caught_by_all": 50,
+      "high_pct": 27.127974727219815,
+      "k": 40,
+      "list": "state",
+      "low_pct": 17.923734584505382,
+      "period": "2024",
+      "serious_crashes": 311,
+      "share_pct": 22.186495176848876
+    },
+    {
+      "caught": 61,
+      "caught_by_all": 44,
+      "high_pct": 25.66208311942647,
+      "k": 40,
+      "list": "state",
+      "low_pct": 16.447689506265135,
+      "period": "2025",
+      "serious_crashes": 295,
+      "share_pct": 20.677966101694917
+    },
+    {
+      "caught": 27,
+      "caught_by_all": 20,
+      "high_pct": 24.765610706850794,
+      "k": 40,
+      "list": "state",
+      "low_pct": 12.589668209549975,
+      "period": "2025-h2",
+      "serious_crashes": 151,
+      "share_pct": 17.880794701986755
+    },
+    {
+      "caught": 130,
+      "caught_by_all": 94,
+      "high_pct": 24.894863394139062,
+      "k": 40,
+      "list": "state",
+      "low_pct": 18.369079226441105,
+      "period": "both",
+      "serious_crashes": 606,
+      "share_pct": 21.45214521452145
+    }
+  ],
+  "source": {
+    "attribution": "Crash data \u00a9 State of Queensland (Department of Transport and Main Roads), CC BY 4.0",
+    "file_last_modified": "2026-11-17T22:31:10.684052",
+    "preliminary": "The publisher calls the latest 12 months preliminary, so these counts may still change.",
+    "retrieved_utc": "2026-12-25T07:44:32.906096+00:00",
+    "snapshot_id": "727cfbba4e8d3b7d"
+  },
+  "squares": {
+    "all": [
+      {
+        "cell_id": "1062_13830",
+        "serious_crashes": 6
+      },
+      {
+        "cell_id": "1062_13826",
+        "serious_crashes": 4
+      },
+      {
+        "cell_id": "1084_13805",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1061_13832",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1067_13816",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1074_13810",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1081_13811",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1083_13797",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1061_13835",
+        "serious_crashes": 4
+      },
+      {
+        "cell_id": "1067_13815",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1073_13820",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1080_13814",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1083_13805",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1084_13804",
+        "serious_crashes": 5
+      },
+      {
+        "cell_id": "1060_13836",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1066_13807",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1067_13810",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1079_13811",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1081_13805",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1084_13806",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1047_13859",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1050_13852",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1060_13837",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1062_13831",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1066_13806",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1066_13822",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1072_13803",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1072_13809",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1074_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1076_13810",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1079_13782",
+        "serious_crashes": 4
+      },
+      {
+        "cell_id": "1080_13802",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1080_13817",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1081_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1083_13783",
+        "serious_crashes": 6
+      },
+      {
+        "cell_id": "1083_13786",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1084_13801",
+        "serious_crashes": 4
+      },
+      {
+        "cell_id": "1084_13803",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1087_13788",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1045_13863",
+        "serious_crashes": 1
+      }
+    ],
+    "council": [
+      {
+        "cell_id": "1084_13805",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1081_13811",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1083_13805",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1084_13804",
+        "serious_crashes": 5
+      },
+      {
+        "cell_id": "1084_13806",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1081_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1084_13801",
+        "serious_crashes": 4
+      },
+      {
+        "cell_id": "1084_13803",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1077_13808",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1086_13788",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1063_13821",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1077_13790",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1079_13815",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1080_13817",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1081_13812",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1083_13804",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1084_13798",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1092_13776",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1057_13849",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1060_13844",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1072_13800",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1077_13815",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1079_13817",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1080_13814",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1083_13809",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1084_13799",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1084_13802",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1085_13798",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1087_13788",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1092_13777",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1102_13768",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1037_13855",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1051_13853",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1057_13845",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1058_13834",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1060_13834",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1061_13834",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1062_13843",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1063_13817",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1064_13840",
+        "serious_crashes": 1
+      }
+    ],
+    "state": [
+      {
+        "cell_id": "1062_13830",
+        "serious_crashes": 6
+      },
+      {
+        "cell_id": "1062_13826",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1067_13816",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1061_13832",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1067_13815",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1074_13810",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1060_13836",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1061_13835",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1066_13807",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1073_13820",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1083_13797",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1062_13831",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1067_13810",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1072_13803",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1074_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1083_13783",
+        "serious_crashes": 6
+      },
+      {
+        "cell_id": "1050_13852",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1066_13806",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1072_13809",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1079_13782",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1079_13811",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1080_13802",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1081_13805",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1045_13864",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1048_13858",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1056_13845",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1060_13837",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1061_13836",
+        "serious_crashes": 3
+      },
+      {
+        "cell_id": "1066_13822",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1067_13809",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1067_13814",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1075_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1075_13820",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1076_13810",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1076_13820",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1077_13813",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1078_13811",
+        "serious_crashes": 1
+      },
+      {
+        "cell_id": "1080_13797",
+        "serious_crashes": 2
+      },
+      {
+        "cell_id": "1080_13813",
+        "serious_crashes": 0
+      },
+      {
+        "cell_id": "1083_13782",
+        "serious_crashes": 3
+      }
+    ]
+  },
+  "year": 2025
+}

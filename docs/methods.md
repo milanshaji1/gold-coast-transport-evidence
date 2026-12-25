@@ -16,6 +16,16 @@ Added after the 2024 evaluation (`src/transport/roads.py`, output `exports/roads
 
 That area includes open water and national park, so the same score is also compared with "active" squares only: the 1,269 squares (309.2 km²) that had any casualty crash in 2020–2023. The top 20 squares then hold 5.1 times their share, not 22.6. This keeps all 695 crashes in the comparison. Counting only the 629 that fell inside active squares gives 5.6 times, so the lower figure is the one quoted.
 
+## The 2025 check
+
+`src/transport/forward.py` scores the released lists on 2025. It is kept out of the pipeline, so the frozen snapshot and the 2024 result can't change. It writes `evidence/forward-2025.json`, the 1,638 crashes behind it (`evidence/forward-2025-crashes.csv`) and its own download record. The lists, the three sizes and the scoring rule are the ones released in October 2026. Nothing was chosen after seeing 2025.
+
+- **Scores.** 2024 figures are the published ones. For 2025, every serious crash the source places in the Gold Coast counts, as before. The council and state lists are scored on crashes on their own kind of road.
+- **Chance.** Shares have 95% Wilson intervals. 2024 and 2025 are compared with a two-sided Fisher exact test for each list at each size; the smallest of the nine p values is 0.20. Both methods treat crashes as independent, so they are a guide to chance, not a model of crash risk.
+- **July to December.** The frozen snapshot already held January to June 2025, although no list was chosen or scored with it. July to December was published later, so it is also reported on its own.
+- **Falling back.** Part of a high count is luck, so squares picked for high counts tend to have fewer crashes afterwards. The all-roads top 20 had 69, 67 and 78 serious crashes in 2021, 2022 and 2023, then 55 and 40. That can explain the step down after 2023. The further step from 2024 to 2025 is within chance, and only later years can settle it.
+- **Revisions.** The newer file has 698 serious crashes for 2024, not 695. The top 10, 20 and 40 squares still catch 30, 55 and 82 of them. The published 2024 result keeps the 695 it was scored on.
+
 ## Reproduction safeguards
 
 Before analysis, the pipeline checks the raw files against their recorded hashes and requires the cleaned table to equal a fresh derivation from them. A rebuild must then reproduce the frozen settings (`evidence/freeze.json`) and the 2024 result (`evidence/results.json`) exactly, so any code or dependency change that alters a result is rejected. New downloads compare two full sorted passes and the publisher's version metadata; the original download was a single pass. The publisher offers no transactional snapshot. See `quality-checks.md` for the tests, review fixes and remaining limits.

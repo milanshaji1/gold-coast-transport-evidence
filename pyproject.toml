@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gold-coast-transport-evidence"
-version = "1.1.0"
+version = "1.2.0"
 description = "Where should Gold Coast road-safety investigation start? A reproducible crash-hotspot study using Queensland open data."
 readme = "README.md"
 license = "MIT"

@@ -1,0 +1,46 @@
+{
+  "consistency_check": "two matching complete sorted passes and stable resource metadata; not a transactional snapshot",
+  "crash_crs": "EPSG:7844",
+  "crash_licence": "Creative Commons Attribution 4.0",
+  "publisher": "Queensland Government",
+  "resource_id": "e88943c0-5968-4972-a15f-38e120d72ec0",
+  "row_count": 3333,
+  "snapshot_id": "727cfbba4e8d3b7d",
+  "sources": [
+    {
+      "bytes": 24010,
+      "file": "crash_metadata.json",
+      "retrieved_utc": "2026-12-25T07:44:32.906096+00:00",
+      "sha256": "0737f2cb549826c8236bf774405dfb5b0811abad281a748608d9bbb1f76519ef",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=crash-data-from-queensland-roads"
+    },
+    {
+      "bytes": 6007210,
+      "file": "crashes_000000.json",
+      "retrieved_utc": "2026-12-25T07:44:34.015026+00:00",
+      "sha256": "54235d0fd82de573c052fc2e288ccea6d039e459b562ac5d892fe18ccb591c9c",
+      "url": "https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=e88943c0-5968-4972-a15f-38e120d72ec0&filters=%7B%22Loc_Local_Government_Area%22%3A+%22Gold+Coast+City%22%2C+%22Crash_Year%22%3A+%5B%222024%22%2C+%222025%22%5D%7D&sort=_id+asc&offset=0&limit=5000"
+    },
+    {
+      "bytes": 24010,
+      "file": "crash_metadata_after.json",
+      "retrieved_utc": "2026-12-25T07:44:34.133661+00:00",
+      "sha256": "0737f2cb549826c8236bf774405dfb5b0811abad281a748608d9bbb1f76519ef",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=crash-data-from-queensland-roads"
+    },
+    {
+      "bytes": 6007210,
+      "file": "verify_000000.json",
+      "retrieved_utc": "2026-12-25T07:44:34.386678+00:00",
+      "sha256": "54235d0fd82de573c052fc2e288ccea6d039e459b562ac5d892fe18ccb591c9c",
+      "url": "https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=e88943c0-5968-4972-a15f-38e120d72ec0&filters=%7B%22Loc_Local_Government_Area%22%3A+%22Gold+Coast+City%22%2C+%22Crash_Year%22%3A+%5B%222024%22%2C+%222025%22%5D%7D&sort=_id+asc&offset=0&limit=5000"
+    },
+    {
+      "bytes": 24010,
+      "file": "crash_metadata_confirmed.json",
+      "retrieved_utc": "2026-12-25T07:44:34.518277+00:00",
+      "sha256": "0737f2cb549826c8236bf774405dfb5b0811abad281a748608d9bbb1f76519ef",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=crash-data-from-queensland-roads"
+    }
+  ]
+}

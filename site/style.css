@@ -315,6 +315,87 @@ td small {
   padding: 0;
   text-align: left;
 }
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.pair span,
+.pair small {
+  display: block;
+}
+.pair small,
+.muted {
+  color: var(--muted);
+}
+.later-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 58px;
+}
+.later-layout h3:first-child {
+  margin-top: 4px;
+}
+.table-wrap.whole {
+  max-height: none;
+}
+.scores th {
+  position: static;
+}
+.scores th,
+.scores td {
+  padding: 9px 12px;
+}
+.scores .group th {
+  padding-top: 20px;
+}
+.scores tr:not(.group) th[scope="row"] {
+  font-weight: 400;
+}
+.scale,
+.interval {
+  min-width: 130px;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.scale span {
+  flex: 1;
+}
+.scale span:nth-child(2) {
+  text-align: center;
+}
+.scale span:nth-child(3) {
+  text-align: right;
+}
+.interval {
+  position: relative;
+  height: 16px;
+  margin-top: 4px;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+.interval i {
+  position: absolute;
+  top: 7px;
+  height: 2px;
+  background: var(--blue);
+}
+.interval b {
+  position: absolute;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px #fff;
+}
 .comparison {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -379,6 +460,17 @@ td small {
 .year-row strong {
   text-align: right;
 }
+.bar.picked,
+.swatch.picked {
+  background: #7d949d;
+}
+.swatch.other {
+  background: var(--blue);
+}
+.swatch.picked,
+.swatch.other {
+  opacity: 1;
+}
 .quality-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -420,6 +512,7 @@ footer {
     padding-top: 34px;
   }
   .map-layout,
+  .later-layout,
   .quality-layout {
     grid-template-columns: 1fr;
   }
@@ -443,6 +536,7 @@ footer {
   .totals {
     gap: 25px;
   }
+  .later-layout,
   .quality-layout {
     gap: 8px;
   }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Gold Coast serious crash hotspots: 500 m squares ranked on 2021–2023 crashes and checked against 2024, with road names and road managers. By Milan Shaji."
+      content="Gold Coast serious crash hotspots: 500 m squares ranked on 2021–2023 crashes and checked against 2024 and 2025, with road names and road managers. By Milan Shaji."
     />
     <meta name="author" content="Milan Shaji" />
     <title>Gold Coast serious crash hotspots | Milan Shaji</title>
@@ -15,7 +15,7 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
-    <link rel="stylesheet" href="style.css?v=1.1.0" />
+    <link rel="stylesheet" href="style.css?v=1.2.0" />
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
@@ -28,6 +28,7 @@
       <a class="brand" href="#">Gold Coast crash hotspots</a>
       <nav aria-label="Main navigation">
         <a href="#shortlist">Shortlist</a>
+        <a href="#later">2025 check</a>
         <a href="#managers">Road managers</a>
         <a href="#patterns">Comparison</a>
         <a href="#methods">Methods</a>
@@ -37,20 +38,23 @@
     <main id="main">
       <section class="intro">
         <div>
-          <p class="context">Gold Coast • Queensland road crash data, 2020–2024</p>
+          <p class="context">Gold Coast • Queensland road crash data, 2020–2025</p>
           <h1>Where should road-safety investigation start?</h1>
           <p class="lead">
             The city is split into 500 m squares. Each square is ranked by serious crashes in
-            2021–2023, and the ranking is then checked against 2024.
+            2021–2023, and the ranking is then checked against 2024 and 2025.
           </p>
         </div>
         <aside class="recommendation">
-          <h2 id="headline">20 squares, 0.35% of the city, held 7.9% of 2024's serious crashes.</h2>
+          <h2 id="headline">
+            20 squares, 0.35% of the city, held 7.9% of 2024's serious crashes and 6.1% of 2025's.
+          </h2>
           <p id="headline-detail">
-            By area, that is about 23 times the city average. Against only the 1,269 squares that
-            had any casualty crash in 2020–2023, it is about 5 times. Clustering caught 54 of 695
-            against 55 for simple counts, so the simpler method stays. 14 of the 20 squares are
-            mostly on state-controlled roads, mainly the Pacific Motorway.
+            By area, that is about 23 times the city average in 2024 and 17 times in 2025. Against
+            only the 1,269 squares that had any casualty crash in 2020–2023, it is about 5 times and
+            4 times. Clustering caught 54 of 695 in 2024 against 55 for simple counts, so the
+            simpler method stays. 14 of the 20 squares are mostly on state-controlled roads, mainly
+            the Pacific Motorway.
           </p>
           <a href="decision-brief.html">Read the decision brief</a>
         </aside>
@@ -60,7 +64,9 @@
         <div class="section-heading">
           <div>
             <h2 id="shortlist-heading">The shortlist</h2>
-            <p id="shortlist-note">Ranked on serious crashes in 2021–2023. Checked against 2024.</p>
+            <p id="shortlist-note">
+              Ranked on serious crashes in 2021–2023. Checked against 2024 and 2025.
+            </p>
           </div>
         </div>
         <div class="controls">
@@ -132,8 +138,8 @@
             <div id="area-detail" aria-live="polite"></div>
             <div id="capture-summary" class="capture"></div>
             <p class="caution">
-              Most serious crashes in 2024 still happened outside the shortlist. Without traffic
-              volumes, these counts cannot say which road is riskiest per trip.
+              Most serious crashes still happened outside the shortlist in both years. Without
+              traffic volumes, these counts cannot say which road is riskiest per trip.
             </p>
           </aside>
         </div>
@@ -142,7 +148,7 @@
           <div class="table-wrap">
             <table>
               <caption id="table-caption">
-                Squares ranked on 2021–2023 serious crashes, with 2024 for comparison
+                Squares ranked on 2021–2023 serious crashes, with 2024 and 2025 for comparison
               </caption>
               <thead>
                 <tr>
@@ -150,7 +156,8 @@
                   <th scope="col">Roads and suburbs</th>
                   <th scope="col">Road manager</th>
                   <th scope="col" class="num">Serious crashes 2021–2023</th>
-                  <th scope="col" class="num">Serious crashes 2024</th>
+                  <th scope="col" class="num">2024</th>
+                  <th scope="col" class="num">2025</th>
                 </tr>
               </thead>
               <tbody id="shortlist-rows"></tbody>
@@ -185,6 +192,80 @@
           <a href="data/clusters.geojson" download>Download the crash points (GeoJSON)</a>
         </details>
       </section>
+      <section id="later" aria-labelledby="later-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="later-heading">Checked again on 2025</h2>
+            <p>
+              The source published July to December 2025 after these lists were released. The same
+              lists, unchanged, were scored on the whole year. 2024 is still the main test.
+            </p>
+          </div>
+        </div>
+        <div class="later-layout">
+          <div>
+            <div class="table-wrap whole">
+              <table class="scores">
+                <caption>
+                  Serious crashes inside the top 20 squares of each list, with 95% intervals
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">List and year</th>
+                    <th scope="col" class="num">Caught</th>
+                    <th scope="col">
+                      Share of serious crashes
+                      <span class="scale" aria-hidden="true">
+                        <span>0%</span>
+                        <span>10%</span>
+                        <span>20%</span>
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="later-rows"></tbody>
+              </table>
+            </div>
+            <p class="caption">
+              Council and state lists are scored on crashes on their own kind of road. Both were
+              added after the 2024 result was known, so 2025 is their first real test.
+            </p>
+            <a href="data/forward-2025.json" download>Download the 2025 check (JSON)</a>
+          </div>
+          <div>
+            <h3>Why the all-roads share fell</h3>
+            <p>
+              It went from 7.9% to 6.1%. A gap that size comes up by chance about one time in five
+              (p = 0.20), so one lower year doesn't show the list has stopped working.
+            </p>
+            <p>
+              Some fall is normal. Part of a high count is luck, so squares picked for high counts
+              tend to drop back. These 20 squares had 71 serious crashes a year in 2021–2023, the
+              years used to pick them, then 55 in 2024 and 40 in 2025.
+            </p>
+            <div id="top-by-year" class="annual"></div>
+            <div class="legend">
+              <span>
+                <i class="swatch picked"></i>
+                Years used to pick the squares
+              </span>
+              <span>
+                <i class="swatch other"></i>
+                Other years
+              </span>
+            </div>
+            <h3>How firm the 2025 figures are</h3>
+            <p>
+              July to December 2025 is the strictest part, because it wasn't public when the lists
+              came out. The all-roads top 20 caught 20 of 332 (6.0%) in those months.
+            </p>
+            <p>
+              The source calls its latest 12 months preliminary, and it revises older years too. Its
+              2024 count has since gone from 695 to 698.
+            </p>
+          </div>
+        </div>
+      </section>
       <section id="managers" aria-labelledby="managers-heading">
         <div class="section-heading">
           <div>
@@ -199,13 +280,12 @@
         <div class="totals" id="manager-stats"></div>
         <div class="table-wrap">
           <table>
-            <caption>
-              2024 serious crashes caught by the top 20 squares, split by road manager
-            </caption>
+            <caption>Serious crashes caught by the top 20 squares, split by road manager</caption>
             <thead>
               <tr>
                 <th scope="col">Road manager</th>
-                <th scope="col" class="num">Serious crashes 2024</th>
+                <th scope="col">Year</th>
+                <th scope="col" class="num">Serious crashes</th>
                 <th scope="col" class="num">Caught by original top 20</th>
                 <th scope="col" class="num">Caught by its own top 20</th>
               </tr>
@@ -258,7 +338,10 @@
             </select>
           </label>
         </div>
-        <p class="caption">These filters change the counts below only, not the shortlist.</p>
+        <p class="caption">
+          These filters change the counts below only, not the shortlist. They cover 2020–2024, the
+          years in the main data snapshot.
+        </p>
         <div id="totals" class="totals" aria-live="polite"></div>
         <div id="annual" class="annual" aria-label="Annual counts"></div>
         <a href="data/monthly.csv" download>Download monthly counts (CSV)</a>
@@ -270,9 +353,9 @@
             <h3>Data</h3>
             <ul id="quality"></ul>
             <p>
-              The data covers police-reported casualty crashes. The snapshot has only six months of
-              2025, so 2025 is left out. The source is revised over time, so older years may differ
-              from what was published back then.
+              The data covers police-reported casualty crashes. The main snapshot stops at June
+              2025, so 2025 was scored later from a newer copy of the source. The source is revised
+              over time, so older years may differ from what was published back then.
             </p>
             <p>
               The source's Gold Coast label can disagree with the current boundary. Every serious
@@ -344,6 +427,6 @@
         <a href="#main">Back to top</a>
       </span>
     </footer>
-    <script type="module" src="app.js?v=1.1.0"></script>
+    <script type="module" src="app.js?v=1.2.0"></script>
   </body>
 </html>

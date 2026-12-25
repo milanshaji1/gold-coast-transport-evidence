@@ -38,8 +38,8 @@ def shortlist_table(results, roads):
     return pd.DataFrame(rows)
 
 
-def export_site(source, target, manifest):
-    source, target, manifest = Path(source), Path(target), Path(manifest)
+def export_site(source, target, evidence):
+    source, target, evidence = Path(source), Path(target), Path(evidence)
     parsed = {
         name: strict_json(source / name)
         for name in [
@@ -50,7 +50,8 @@ def export_site(source, target, manifest):
             "roads.json",
         ]
     }
-    parsed["source-manifest.json"] = strict_json(manifest)
+    parsed["source-manifest.json"] = strict_json(evidence / "source-manifest.json")
+    parsed["forward-2025.json"] = strict_json(evidence / "forward-2025.json")
     result = parsed["results.json"]
     if parsed["clusters.geojson"].get("snapshot_id") != result["snapshot_id"]:
         raise ValueError("cluster export snapshot mismatch")
@@ -58,6 +59,8 @@ def export_site(source, target, manifest):
         raise ValueError("road export snapshot mismatch")
     if parsed["source-manifest.json"]["snapshot_id"] != result["snapshot_id"]:
         raise ValueError("export snapshot mismatch")
+    if parsed["forward-2025.json"]["lists_from"]["snapshot_id"] != result["snapshot_id"]:
+        raise ValueError("2025 check scored lists from another snapshot")
     validated = {
         name: json.dumps(content, allow_nan=False, separators=(",", ":")) + "\n"
         for name, content in parsed.items()
@@ -72,4 +75,4 @@ def export_site(source, target, manifest):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
-    export_site(root / "exports", root / "site/data", root / "evidence/source-manifest.json")
+    export_site(root / "exports", root / "site/data", root / "evidence")
