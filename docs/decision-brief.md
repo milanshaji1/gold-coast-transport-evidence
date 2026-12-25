@@ -15,7 +15,7 @@ Fourteen of the top 20 squares are mostly on state-controlled roads, nine of the
 
 The Gamma-Poisson experiment was rejected for decisions about individual sites. In the training period, 84.85% of grid squares had no serious crashes. Pooling road and non-road land can give high overall interval coverage without reliable estimates for individual sites. Using the same prior for every square also leaves the ranking unchanged.
 
-Two serious crashes fall just outside the present boundary but stay in the totals and the 2024 denominator. Both are in squares that touch the boundary. No crashes are missing coordinates in this snapshot.
+Two serious crashes (April 2020 and September 2023) fall just outside the present boundary but stay in the 2020–2024 totals. Neither is from 2024, so the 695 is unaffected. Both are in squares that touch the boundary. No crashes are missing coordinates in this snapshot.
 
 Next steps: refer the state-road squares to TMR. For the council squares, add traffic volumes, road and intersection layout, existing treatments, an engineering inspection and community input. Counts do not measure risk per trip, establish causes or choose a treatment. This independent study is not commissioned or endorsed by the City.
 
