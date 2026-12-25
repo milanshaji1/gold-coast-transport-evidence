@@ -44,7 +44,7 @@ def close_to_any(text, values):
 
 
 @pytest.fixture(scope="module")
-def known(events, results, roads, forward):
+def known(events, results, roads, forward, sensitivity):
     """Every count, share and multiple that the data files support."""
 
     def read(name):
@@ -62,6 +62,8 @@ def known(events, results, roads, forward):
     counts = {(r["numerator"], r["denominator"]) for r in evaluation}
     for s in scores:
         counts |= {(s[key], s["serious_crashes"]) for key in ("caught", "caught_by_all")}
+    for r in sensitivity["all_casualty_ranking"]["scores"]:
+        counts |= {(r[key], r["serious_crashes"]) for key in ("all_casualty", "serious_only")}
     counts |= {
         (managers["shortlist_cells"]["state"], roads["k"]),
         tuple(yearly.crashes),
@@ -232,6 +234,85 @@ def test_the_2025_fall_is_stated_and_explained(forward, name):
     revised = forward["revision_2024"]["serious_crashes"]
     assert f"from {revised['frozen']} to {revised['now']}" in text
     assert "six months of 2025, so 2025 is left out" not in text
+
+
+def tie(sensitivity, list_name, period, k=20):
+    return next(
+        t for t in sensitivity["ties"] if (t["list"], t["period"], t["k"]) == (list_name, period, k)
+    )
+
+
+@pytest.mark.parametrize("name", ["README.md", "site/index.html", *BRIEFS])
+def test_scores_that_depend_on_a_tie_say_so(forward, sensitivity, name):
+    text = prose(name)
+    first, later = (tie(sensitivity, "council", year) for year in ("2024", "2025"))
+    assert first["tied_squares"] > first["places"]
+    assert f"the council list would catch {first['low']} to {first['high']} in 2024" in text
+    assert f"{later['low']} to {later['high']} in 2025" in text
+    first, later = (tie(sensitivity, "state", year) for year in ("2024", "2025"))
+    ranges = f"{first['low']} to {first['high']} and {later['low']} to {later['high']}"
+    assert f"the state list {ranges}" in text
+    if name != "site/index.html":
+        words = {2: "two", 4: "four"}
+        council, state = (tie(sensitivity, which, "2024") for which in ("council", "state"))
+        tied = (
+            f"list, {council['tied_squares']} squares tie for the last {words[council['places']]}"
+        )
+        assert f"On the council {tied} places." in text
+        tied = f"list, {state['tied_squares']} tie for the last {words[state['places']]}"
+        assert f"On the state {tied}." in text
+        assert "Even the lowest beats the all-roads list on the same roads" in text
+        for which in ("council", "state"):
+            for year in ("2024", "2025"):
+                all_roads = score(forward, which, year)["caught_by_all"]
+                assert tie(sensitivity, which, year)["low"] > all_roads
+    main = tie(sensitivity, "all", "2024")
+    assert main["tied_squares"] == main["places"] and "The all-roads top 20 has no tie" in text
+
+
+@pytest.mark.parametrize("name", BRIEFS)
+def test_the_brief_gives_the_tie_range_for_10_and_40_squares(sensitivity, name):
+    ten, forty = (tie(sensitivity, "all", "2024", k) for k in (10, 40))
+    ranges = f"{ten['low']} to {ten['high']} and {forty['low']} to {forty['high']}"
+    assert f"could have been {ranges}" in prose(name)
+
+
+def test_methods_table_of_ties_matches_the_data(forward, sensitivity):
+    text = prose("docs/methods.md")
+    for list_name, label in {"all": "All roads", "council": "Council", "state": "State"}.items():
+        for k in (10, 20, 40):
+            cells = []
+            for period in ("2024", "2025", "both"):
+                t, caught = (
+                    tie(sensitivity, list_name, period, k),
+                    score(forward, list_name, period, k),
+                )
+                spread = "" if t["low"] == t["high"] else f" ({t['low']} to {t['high']})"
+                cells.append(f"{caught['caught']}{spread}")
+            tied = t["tied_squares"] > t["places"]
+            tie_cell = f"{t['tied_squares']} for {t['places']}" if tied else "none"
+            assert f"| {label} | {k} | {tie_cell} | {' | '.join(cells)} |" in text
+
+
+def test_the_later_comparison_with_all_casualty_crashes_matches_the_data(sensitivity):
+    found, text = sensitivity["all_casualty_ranking"], prose("docs/methods.md")
+    for k in (10, 20, 40):
+        years = [r for r in found["scores"] if r["k"] == k]
+        cells = " | ".join(f"{r['all_casualty']} against {r['serious_only']}" for r in years)
+        assert f"| {k} | {cells} |" in text
+    assert sum(r["all_casualty"] > r["serious_only"] for r in found["scores"]) == 8
+    assert "ahead in eight of the nine comparisons" in text
+    p_values = {r["k"]: r["p_value"] for r in found["over_all_years"]}
+    assert f"the smallest of the three p values is {min(p_values.values()):.2f}" in text
+    top = [r for r in found["scores"] if r["k"] == 20]
+    ours, theirs = ([r[key] for r in top] for key in ("serious_only", "all_casualty"))
+    for name in BRIEFS:
+        text = prose(name)
+        assert (
+            f"caught {theirs[0]} serious crashes in 2023, {theirs[1]} in 2024 and {theirs[2]} in "
+            f"2025, against {ours[0]}, {ours[1]} and {ours[2]}" in text
+        )
+        assert f"(p = {p_values[20]:.2f})" in text
 
 
 def test_methods_quotes_the_smallest_p_value(forward):

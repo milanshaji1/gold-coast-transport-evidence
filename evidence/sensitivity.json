@@ -1,0 +1,342 @@
+{
+  "all_casualty_ranking": {
+    "over_all_years": [
+      {
+        "caught_by_one_only": {
+          "all_casualty": 36,
+          "serious_only": 30
+        },
+        "k": 10,
+        "p_value": 0.5385827752459466
+      },
+      {
+        "caught_by_one_only": {
+          "all_casualty": 63,
+          "serious_only": 56
+        },
+        "k": 20,
+        "p_value": 0.5824937911572257
+      },
+      {
+        "caught_by_one_only": {
+          "all_casualty": 78,
+          "serious_only": 63
+        },
+        "k": 40,
+        "p_value": 0.23828700628615218
+      }
+    ],
+    "scores": [
+      {
+        "all_casualty": 34,
+        "k": 10,
+        "serious_crashes": 694,
+        "serious_only": 33,
+        "year": 2023
+      },
+      {
+        "all_casualty": 37,
+        "k": 10,
+        "serious_crashes": 695,
+        "serious_only": 30,
+        "year": 2024
+      },
+      {
+        "all_casualty": 23,
+        "k": 10,
+        "serious_crashes": 661,
+        "serious_only": 25,
+        "year": 2025
+      },
+      {
+        "all_casualty": 59,
+        "k": 20,
+        "serious_crashes": 694,
+        "serious_only": 57,
+        "year": 2023
+      },
+      {
+        "all_casualty": 59,
+        "k": 20,
+        "serious_crashes": 695,
+        "serious_only": 55,
+        "year": 2024
+      },
+      {
+        "all_casualty": 41,
+        "k": 20,
+        "serious_crashes": 661,
+        "serious_only": 40,
+        "year": 2025
+      },
+      {
+        "all_casualty": 101,
+        "k": 40,
+        "serious_crashes": 694,
+        "serious_only": 98,
+        "year": 2023
+      },
+      {
+        "all_casualty": 88,
+        "k": 40,
+        "serious_crashes": 695,
+        "serious_only": 82,
+        "year": 2024
+      },
+      {
+        "all_casualty": 79,
+        "k": 40,
+        "serious_crashes": 661,
+        "serious_only": 73,
+        "year": 2025
+      }
+    ]
+  },
+  "note": "Added after the 2024 and 2025 results were known. No published list or score changes.",
+  "snapshot_id": "8c293a52745057c4",
+  "ties": [
+    {
+      "high": 34,
+      "k": 10,
+      "list": "all",
+      "low": 29,
+      "period": "2024",
+      "places": 2,
+      "tied_squares": 6
+    },
+    {
+      "high": 29,
+      "k": 10,
+      "list": "all",
+      "low": 22,
+      "period": "2025",
+      "places": 2,
+      "tied_squares": 6
+    },
+    {
+      "high": 60,
+      "k": 10,
+      "list": "all",
+      "low": 52,
+      "period": "both",
+      "places": 2,
+      "tied_squares": 6
+    },
+    {
+      "high": 55,
+      "k": 20,
+      "list": "all",
+      "low": 55,
+      "period": "2024",
+      "places": 6,
+      "tied_squares": 6
+    },
+    {
+      "high": 40,
+      "k": 20,
+      "list": "all",
+      "low": 40,
+      "period": "2025",
+      "places": 6,
+      "tied_squares": 6
+    },
+    {
+      "high": 95,
+      "k": 20,
+      "list": "all",
+      "low": 95,
+      "period": "both",
+      "places": 6,
+      "tied_squares": 6
+    },
+    {
+      "high": 85,
+      "k": 40,
+      "list": "all",
+      "low": 81,
+      "period": "2024",
+      "places": 1,
+      "tied_squares": 12
+    },
+    {
+      "high": 75,
+      "k": 40,
+      "list": "all",
+      "low": 72,
+      "period": "2025",
+      "places": 1,
+      "tied_squares": 12
+    },
+    {
+      "high": 159,
+      "k": 40,
+      "list": "all",
+      "low": 154,
+      "period": "both",
+      "places": 1,
+      "tied_squares": 12
+    },
+    {
+      "high": 22,
+      "k": 10,
+      "list": "council",
+      "low": 22,
+      "period": "2024",
+      "places": 2,
+      "tied_squares": 2
+    },
+    {
+      "high": 23,
+      "k": 10,
+      "list": "council",
+      "low": 23,
+      "period": "2025",
+      "places": 2,
+      "tied_squares": 2
+    },
+    {
+      "high": 45,
+      "k": 10,
+      "list": "council",
+      "low": 45,
+      "period": "both",
+      "places": 2,
+      "tied_squares": 2
+    },
+    {
+      "high": 43,
+      "k": 20,
+      "list": "council",
+      "low": 37,
+      "period": "2024",
+      "places": 2,
+      "tied_squares": 13
+    },
+    {
+      "high": 41,
+      "k": 20,
+      "list": "council",
+      "low": 36,
+      "period": "2025",
+      "places": 2,
+      "tied_squares": 13
+    },
+    {
+      "high": 82,
+      "k": 20,
+      "list": "council",
+      "low": 74,
+      "period": "both",
+      "places": 2,
+      "tied_squares": 13
+    },
+    {
+      "high": 75,
+      "k": 40,
+      "list": "council",
+      "low": 54,
+      "period": "2024",
+      "places": 9,
+      "tied_squares": 27
+    },
+    {
+      "high": 65,
+      "k": 40,
+      "list": "council",
+      "low": 47,
+      "period": "2025",
+      "places": 9,
+      "tied_squares": 27
+    },
+    {
+      "high": 137,
+      "k": 40,
+      "list": "council",
+      "low": 104,
+      "period": "both",
+      "places": 9,
+      "tied_squares": 27
+    },
+    {
+      "high": 23,
+      "k": 10,
+      "list": "state",
+      "low": 19,
+      "period": "2024",
+      "places": 4,
+      "tied_squares": 5
+    },
+    {
+      "high": 18,
+      "k": 10,
+      "list": "state",
+      "low": 17,
+      "period": "2025",
+      "places": 4,
+      "tied_squares": 5
+    },
+    {
+      "high": 41,
+      "k": 10,
+      "list": "state",
+      "low": 37,
+      "period": "both",
+      "places": 4,
+      "tied_squares": 5
+    },
+    {
+      "high": 41,
+      "k": 20,
+      "list": "state",
+      "low": 36,
+      "period": "2024",
+      "places": 4,
+      "tied_squares": 7
+    },
+    {
+      "high": 37,
+      "k": 20,
+      "list": "state",
+      "low": 32,
+      "period": "2025",
+      "places": 4,
+      "tied_squares": 7
+    },
+    {
+      "high": 76,
+      "k": 20,
+      "list": "state",
+      "low": 70,
+      "period": "both",
+      "places": 4,
+      "tied_squares": 7
+    },
+    {
+      "high": 69,
+      "k": 40,
+      "list": "state",
+      "low": 65,
+      "period": "2024",
+      "places": 17,
+      "tied_squares": 18
+    },
+    {
+      "high": 62,
+      "k": 40,
+      "list": "state",
+      "low": 59,
+      "period": "2025",
+      "places": 17,
+      "tied_squares": 18
+    },
+    {
+      "high": 130,
+      "k": 40,
+      "list": "state",
+      "low": 125,
+      "period": "both",
+      "places": 17,
+      "tied_squares": 18
+    }
+  ]
+}

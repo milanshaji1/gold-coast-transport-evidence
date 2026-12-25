@@ -8,6 +8,7 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 
 - **Formatting and lint:** `ruff format --check`, `ruff check` and Prettier keep the Python and dashboard code in one readable style.
 - **Python tests (pytest):** small hand-checked fixtures for pagination, row validation, duplicates, grid edges, map projection, ranking ties, capture counts, the uncertainty model, exports, road context and the MCP tool limits.
+- **Ties and a simpler ranking:** `evidence/sensitivity.json` is written again from the CSV files and must come out the same. The tie ranges are also checked against every possible choice of tied squares.
 - **Test-year leak:** a small fixture puts all of 2024's serious crashes in a square that was quiet before. That may change the score, but not the DBSCAN settings or the ranking. The years in the code must also match `evidence/freeze.json`.
 - **Published numbers:** the 2024 ranking, scores, road-manager lists and area figures are recomputed from the CSV files in `exports/`. Every "55 of 695", percentage and "times" in the README, the dashboard page, the brief and these notes must match a value in the data files.
 - **SQL check:** `sql/headline_check.sql` works out the 2024 and 2025 results again in DuckDB from the same CSV files.
@@ -49,6 +50,7 @@ None of these fixes changed a method, a setting, the 2024 test year or a result.
 - The original download was a single pass. Its raw bytes, hashes and row counts are kept, but a second pass can't be done retroactively. Downloading again would create a new snapshot.
 - The MCP tool score is 29/30 with a corrected scorer. The original 17/30 scoring is kept next to it (see [MCP tools](mcp-tools.md)).
 - The road-manager breakdown and the area-concentration figures (`exports/roads.json`) were added after the 2024 evaluation. They describe the frozen shortlist and don't change it.
+- Ties for the last places on a list are broken by square ID, so part of the council and state scores is arbitrary. The [methods](methods.md#ties) give the range for every list.
 - The 2025 figures come from a file the publisher still calls preliminary for its latest 12 months. January to June 2025 was already in the frozen snapshot, so only July to December was unseen when the lists were released.
 
 ## Dashboard checks

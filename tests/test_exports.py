@@ -38,6 +38,7 @@ def export_inputs(tmp_path, roads="test", lists_from="test"):
     (evidence / "forward-2025.json").write_text(
         json.dumps({"lists_from": {"snapshot_id": lists_from}, "year": 2025})
     )
+    (evidence / "sensitivity.json").write_text('{"snapshot_id":"test","ties":[]}')
     return source, evidence
 
 
@@ -53,6 +54,7 @@ def test_export_preserves_canonical_counts_and_rejects_nan(tmp_path):
     assert shortlist.road_manager.tolist() == ["State-controlled (TMR)"]
     assert json.loads((tmp_path / "web/source-manifest.json").read_text())["snapshot_id"] == "test"
     assert json.loads((tmp_path / "web/forward-2025.json").read_text())["year"] == 2025
+    assert json.loads((tmp_path / "web/sensitivity.json").read_text())["ties"] == []
     (source / "results.json").write_text('{"x": NaN}')
     with pytest.raises(ValueError):
         export_site(source, tmp_path / "bad", evidence)

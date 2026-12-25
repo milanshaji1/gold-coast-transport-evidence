@@ -78,7 +78,7 @@ describe("dashboard in Chrome", { skip: !CHROME && !process.env.CI && "Chrome no
     assert.equal(await tableRows(page), 20);
     assert.match(await page.text("#totals"), /8,142/);
     await page.choose("list", "council");
-    assert.match(await page.text("#capture-summary"), /40 \/ 384/);
+    assert.match(await page.text("#capture-summary"), /40 \/ 384[^]*13 squares tie/);
     await page.run(() => document.querySelectorAll("button[data-cell]")[4].click());
     assert.match(await page.text("#area-detail"), /^Rank 5 /);
   });

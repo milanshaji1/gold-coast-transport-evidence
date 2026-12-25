@@ -14,6 +14,7 @@ import {
   shareText,
   shortlistRows,
   summarise,
+  tieText,
 } from "./metrics.js?v=1.2.0";
 import { createMap } from "./map.js?v=1.2.0";
 // Data files carry this file's ?v= so a cached older copy is never mixed with newer code.
@@ -25,8 +26,8 @@ async function load(file) {
   return response.json();
 }
 try {
-  const [data, roads, forward] = await Promise.all(
-    ["results.json", "roads.json", "forward-2025.json"].map(load),
+  const [data, roads, forward, sensitivity] = await Promise.all(
+    ["results.json", "roads.json", "forward-2025.json", "sensitivity.json"].map(load),
   );
   const params = new URLSearchParams(location.search);
   for (const [id, key] of [
@@ -142,7 +143,7 @@ try {
         list === "all"
           ? `The ${k} squares cover ${share.toFixed(2)}% of the city. ${areaText(first, later, roads.active_squares)}`
           : `The original top ${k} caught ${first.caught_by_all} of them in 2024 and ${later.caught_by_all} in 2025.`
-      }</p>`;
+      } ${tieText(sensitivity, list, k)}</p>`;
     map?.showSquares(rows);
     areaDetail(false);
   }

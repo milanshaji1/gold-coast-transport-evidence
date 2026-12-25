@@ -33,6 +33,15 @@ export function score(forward, list, k, period) {
 }
 export const shareText = (s) => `${s.share_pct.toFixed(1)}%`;
 export const intervalText = (s) => `${s.low_pct.toFixed(1)} to ${s.high_pct.toFixed(1)}%`;
+// Says how far a list's score depends on how ties are broken. Empty if it has no tie.
+export function tieText(sensitivity, list, k) {
+  const [first, later] = ["2024", "2025"].map((year) =>
+    sensitivity.ties.find((t) => t.list === list && t.k === Number(k) && t.period === year),
+  );
+  if (first.tied_squares === first.places) return "";
+  const places = first.places === 1 ? "place" : `${first.places} places`;
+  return `${first.tied_squares} squares tie for the last ${places}, and the lowest square ID wins. Other picks would catch from ${first.low} to ${first.high} in 2024 and from ${later.low} to ${later.high} in 2025.`;
+}
 // Positions in percent along a track that runs from 0 to max.
 export function intervalMarks(s, max) {
   return {

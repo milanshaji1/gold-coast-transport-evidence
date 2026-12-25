@@ -11,6 +11,7 @@ import {
   score,
   shortlistRows,
   summarise,
+  tieText,
 } from "./metrics.js";
 const read = (name) => readFile(new URL(name, import.meta.url), "utf8"),
   data = async (name) => JSON.parse(await read(`data/${name}`));
@@ -93,6 +94,27 @@ test("a score is only found for the exact list, size and year", () => {
   const forward = { scores: [{ list: "all", k: 20, period: "2025", caught: 40 }] };
   assert.equal(score(forward, "all", "20", "2025").caught, 40);
   assert.throws(() => score(forward, "all", 10, "2025"));
+});
+test("a tie at the cut-off is explained with its range, and no tie says nothing", () => {
+  const row = (k, period, tied_squares, places, low, high) => ({
+      ...{ list: "council", k, period, tied_squares, places, low, high },
+    }),
+    sensitivity = {
+      ties: [
+        row(10, "2024", 2, 2, 22, 22),
+        row(10, "2025", 2, 2, 23, 23),
+        row(20, "2024", 13, 2, 37, 43),
+        row(20, "2025", 13, 2, 36, 41),
+        row(40, "2024", 12, 1, 81, 85),
+        row(40, "2025", 12, 1, 72, 75),
+      ],
+    };
+  assert.equal(tieText(sensitivity, "council", 10), "");
+  assert.equal(
+    tieText(sensitivity, "council", 20),
+    "13 squares tie for the last 2 places, and the lowest square ID wins. Other picks would catch from 37 to 43 in 2024 and from 36 to 41 in 2025.",
+  );
+  assert.match(tieText(sensitivity, "council", 40), /^12 squares tie for the last place, /);
 });
 test("interval marks sit where the numbers say on a shared scale", () => {
   assert.deepEqual(intervalMarks({ low_pct: 5, share_pct: 8, high_pct: 10 }, 20), {

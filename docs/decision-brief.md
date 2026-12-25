@@ -25,6 +25,10 @@ The all-roads share fell from 7.9% to 6.1%. A gap that size comes up by chance a
 
 The council list was added after the 2024 result was known, so 2025 is its first real test. It caught 38 council-road crashes, against 19 for the all-roads list. The strictest part is July to December 2025, which was not public when the lists were released: the all-roads list caught 20 of 332 (6.0%) and the council list 25 of 181 (13.8%). The source calls its latest 12 months preliminary, and it revises older years too: its 2024 count has since gone from 695 to 698.
 
+Some of these scores depend on ties, which are broken by square ID. On the council list, 13 squares tie for the last two places. On the state list, 7 tie for the last four. With other picks, the council list would catch 37 to 43 in 2024 and 36 to 41 in 2025, and the state list 36 to 41 and 32 to 37. Even the lowest beats the all-roads list on the same roads. The all-roads top 20 has no tie, but its 2024 scores at 10 and 40 squares could have been 29 to 34 and 81 to 85.
+
+A ranking on all casualty crashes, not only serious ones, was tried after these results were known. Its top 20 caught 59 serious crashes in 2023, 59 in 2024 and 41 in 2025, against 57, 55 and 40 for the published ranking. That gap is within what chance can explain (p = 0.58). A method picked after seeing the results needs a new year to test it, so the published ranking stays.
+
 The Gamma-Poisson experiment was rejected for decisions about individual sites. In the training period, 84.85% of grid squares had no serious crashes. Pooling road and non-road land can give high overall interval coverage without reliable estimates for individual sites. Using the same prior for every square also leaves the ranking unchanged.
 
 Two serious crashes (April 2020 and September 2023) fall just outside the present boundary but stay in the 2020–2024 totals. Neither is from 2024, so the 695 is unaffected. Both are in squares that touch the boundary. No crashes are missing coordinates in this snapshot.

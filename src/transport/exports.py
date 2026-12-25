@@ -60,8 +60,8 @@ def export_site(source, target, evidence):
             "roads.json",
         ]
     }
-    parsed["source-manifest.json"] = strict_json(evidence / "source-manifest.json")
-    parsed["forward-2025.json"] = strict_json(evidence / "forward-2025.json")
+    for name in ["source-manifest.json", "forward-2025.json", "sensitivity.json"]:
+        parsed[name] = strict_json(evidence / name)
     result = parsed["results.json"]
     if parsed["clusters.geojson"].get("snapshot_id") != result["snapshot_id"]:
         raise ValueError("cluster export snapshot mismatch")
@@ -71,6 +71,8 @@ def export_site(source, target, evidence):
         raise ValueError("export snapshot mismatch")
     if parsed["forward-2025.json"]["lists_from"]["snapshot_id"] != result["snapshot_id"]:
         raise ValueError("2025 check scored lists from another snapshot")
+    if parsed["sensitivity.json"]["snapshot_id"] != result["snapshot_id"]:
+        raise ValueError("tie ranges come from another snapshot")
     # The full boundary stays in exports/. The page only draws it as a thin line.
     parsed["boundary.geojson"] = light_outline(parsed["boundary.geojson"])
     validated = {

@@ -25,6 +25,11 @@ def forward():
 
 
 @pytest.fixture(scope="session")
+def sensitivity():
+    return json.loads((ROOT / "evidence/sensitivity.json").read_text())
+
+
+@pytest.fixture(scope="session")
 def events():
     """Every 2020–2024 casualty crash, with the road manager."""
     events = pd.read_csv(ROOT / "exports/cloud/events.csv")

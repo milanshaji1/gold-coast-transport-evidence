@@ -39,6 +39,7 @@ The source published July to December 2025 in November 2026, after these lists w
 - **The all-roads share fell from 7.9% to 6.1%.** A gap that size comes up by chance about one time in five (p = 0.20), so one lower year doesn't show the list has stopped working.
 - **Some fall is normal.** Part of a high count is luck, so squares picked for high counts tend to drop back. The top 20 had 71 serious crashes a year in 2021–2023, the years used to pick them, then 55 in 2024 and 40 in 2025.
 - **The council list passed its first real test.** It was added after the 2024 result was known. In 2025 it caught twice as many council-road crashes as the all-roads list (38 against 19).
+- **Ties move the council and state scores a little.** On the council list, 13 squares tie for the last two places. On the state list, 7 tie for the last four. The square ID decides. With other picks, the council list would catch 37 to 43 in 2024 and 36 to 41 in 2025, and the state list 36 to 41 and 32 to 37. Even the lowest beats the all-roads list on the same roads. The all-roads top 20 has no tie.
 - **The strictest part is July to December 2025**, which wasn't public when the lists came out. The all-roads list caught 20 of 332 (6.0%).
 - **These numbers can still move.** The source calls its latest 12 months preliminary, and it revises older years too: its 2024 count has since gone from 695 to 698.
 
@@ -57,6 +58,7 @@ Python (pandas, GeoPandas, scikit-learn, SciPy), DuckDB and SQL, BigQuery for an
 5. **Check uncertainty** (`evaluate.py`). A Gamma-Poisson model was tried and rejected: 85% of squares have no serious crashes, so its intervals say little about any single site.
 6. **Add road context** (`roads.py`) and **export the dashboard data** (`exports.py`).
 7. **Check a later year** (`forward.py`). This is kept apart from the steps above. It has its own download and only writes `evidence/forward-2025*`, so it can't change the 2024 result.
+8. **Test two choices** (`sensitivity.py`): how much the scores depend on the way ties are broken, and whether ranking on all casualty crashes would do better.
 
 More detail: [methods](docs/methods.md) · [data sources](docs/sources.md) · [Power BI and BigQuery](docs/platforms.md) · [quality checks](docs/quality-checks.md) · [full results](evidence/results.json)
 
@@ -84,6 +86,7 @@ export PYTHONPATH=src
 .venv/bin/python -m transport.pipeline evaluate
 .venv/bin/python -m transport.map_layers
 .venv/bin/python -m transport.roads
+.venv/bin/python -m transport.sensitivity
 .venv/bin/python -m transport.exports
 .venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory site
 ```

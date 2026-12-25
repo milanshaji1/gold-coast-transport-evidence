@@ -39,6 +39,7 @@ with tempfile.TemporaryDirectory(prefix="transport-clean-rebuild-") as td:
         ["-m", "transport.pipeline", "evaluate"],
         ["-m", "transport.map_layers"],
         ["-m", "transport.roads"],
+        ["-m", "transport.sensitivity"],
         ["-m", "transport.exports"],
     ]
     executions = []
