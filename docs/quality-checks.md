@@ -8,6 +8,9 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 
 - **Formatting and lint:** `ruff format --check`, `ruff check` and Prettier keep the Python and dashboard code in one readable style.
 - **Python tests (pytest):** small hand-checked fixtures for pagination, row validation, duplicates, grid edges, map projection, ranking ties, capture counts, the uncertainty model, exports, road context and the MCP tool limits.
+- **Test-year leak:** a small fixture puts all of 2024's serious crashes in a square that was quiet before. That may change the score, but not the DBSCAN settings or the ranking. The years in the code must also match `evidence/freeze.json`.
+- **Published numbers:** the 2024 ranking, scores, road-manager lists and area figures are recomputed from the CSV files in `exports/`. Every "55 of 695", percentage and "times" in the README, the dashboard page, the brief and these notes must match a value in the data files.
+- **SQL check:** `sql/headline_check.sql` works out the 2024 and 2025 results again in DuckDB from the same CSV files.
 - **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists.
 - **2025 check:** every published 2025 count, percentage, interval and p value is recomputed from `evidence/forward-2025-crashes.csv`, and the scored squares must be the frozen lists.
 - **Full-data test:** one test reconciles the real snapshot (8,142 crashes, 3,407 serious crashes, 4,079 people killed or hospitalised). It runs only when the frozen data has been downloaded, so CI never fetches changing external data.
@@ -34,6 +37,8 @@ Any code change that alters a result fails step 3, 4 or 5. Version 1.0.0 also fi
 | Re-running the MCP tool evaluation could overwrite the original results | Reruns write new, uniquely named files to `evidence/ai/regressions/` and first check that the 30 cases and the documents match the originals. The original result files are never rewritten. |
 | Crashes with missing coordinates were counted as boundary disagreements | They are now counted separately. This snapshot has none, so the published numbers didn't change. |
 | Dashboard downloads could go stale | Every dashboard data file is exported in one validated step from the canonical results. |
+| Downloading fresh data replaced the published snapshot's manifest and quality record | A download now only adds a raw folder, and a rebuild from any other snapshot stops before it writes a file. |
+| Training on 2024, or a wrong number in the text, passed the tests | The leak and published-number tests above now fail in both cases. |
 
 None of these fixes changed a method, a setting, the 2024 test year or a result.
 

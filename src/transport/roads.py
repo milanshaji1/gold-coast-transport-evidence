@@ -10,13 +10,13 @@ from pathlib import Path
 import pandas as pd
 
 from transport.acquire import dump, read_snapshot
-from transport.pipeline import load
+from transport.pipeline import DESIGN, PERIOD, load
 
 AUTHORITY = {"State-controlled": "state", "Locally-controlled": "council"}
-TRAIN = (2021, 2023)
-HOLDOUT = 2024
+TRAIN = (DESIGN["refit_years"][0], DESIGN["refit_years"][-1])
+HOLDOUT = DESIGN["holdout_year"]
 # Every year before the test year: a square is "active" if it had any casualty crash in them.
-ACTIVE = (2020, 2023)
+ACTIVE = (PERIOD[0], HOLDOUT - 1)
 
 
 def road_fields(rows):
@@ -192,6 +192,8 @@ def export_roads(root):
     results = json.loads((root / "evidence/results.json").read_text())
     context = road_context(joined, grid, results)
     dump(root / "exports/roads.json", context)
+    # The published crash list has no road manager, so this lets anyone recheck those scores.
+    joined[["crash_id", "authority"]].to_csv(root / "exports/road-authority.csv", index=False)
     return context
 
 

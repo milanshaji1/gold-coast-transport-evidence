@@ -48,6 +48,49 @@ def test_rebuild_reconciles_manifest_row_count(tmp_path):
         acquire.rebuild(tmp_path, raw)
 
 
+def written(root):
+    return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_rebuild_refuses_a_snapshot_other_than_the_published_one(tmp_path):
+    raw, manifest = snapshot(tmp_path)
+    freeze = tmp_path / "evidence/freeze.json"
+    freeze.write_text(json.dumps({"contract": {"snapshot_id": "published"}}))
+    before = written(tmp_path)
+    with pytest.raises(ValueError, match="published results use snapshot published"):
+        acquire.rebuild(tmp_path, raw)
+    assert written(tmp_path) == before
+    freeze.write_text(json.dumps({"contract": {"snapshot_id": manifest["snapshot_id"]}}))
+    acquire.rebuild(tmp_path, raw)
+    assert (tmp_path / "data/curated/crashes.parquet").exists()
+
+
+def test_a_fresh_download_only_adds_a_raw_folder(tmp_path, monkeypatch, capsys):
+    snapshot(tmp_path)
+    for name in ("source-manifest.json", "quality.json", "freeze.json"):
+        (tmp_path / "evidence" / name).write_text('{"contract": {"snapshot_id": "published"}}')
+    before = written(tmp_path)
+
+    def download(url):
+        if "package_show" in url:
+            resource = {"id": acquire.RESOURCE, "last_modified": "2026-11-17", "hash": "abc"}
+            return json.dumps({"result": {"resources": [resource]}}).encode()
+        if "datastore_search" in url:
+            return json.dumps(
+                {"success": True, "result": {"total": 1, "records": [row()]}}
+            ).encode()
+        return b'{"features": [{}]}'
+
+    monkeypatch.setattr(acquire, "download", download)
+    raw = acquire.acquire(tmp_path)
+    after = written(tmp_path)
+    assert {path: after[path] for path in before} == before
+    assert {path.parent for path in after.keys() - before.keys()} == {raw}
+    manifest, rows = acquire.read_snapshot(raw)
+    assert manifest["row_count"] == len(rows) == 1
+    assert str(raw) in capsys.readouterr().out
+
+
 def test_pipeline_rejects_changed_curated_year_before_spatial_analysis(tmp_path):
     raw, _ = snapshot(tmp_path)
     import geopandas as gpd

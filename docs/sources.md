@@ -20,6 +20,6 @@ The publisher says crashes from its latest 12 months are preliminary, because in
 This is a current revised source snapshot temporal holdout, not an historical as-of backtest. Pandemic-related changes in exposure are not controlled. Boundary vintage is current and may disagree with historical source jurisdiction.
 
 Rebuild frozen data: `PYTHONPATH=src .venv/bin/python -m transport.acquire $(cat evidence/snapshot-path.txt)`.
-Refresh upstream into a NEW timestamped raw folder: `PYTHONPATH=src .venv/bin/python -m transport.acquire`. Refresh invalidates analytical freeze and requires a new evaluation release; never silently replace published results.
+Download the source as it is now: `PYTHONPATH=src .venv/bin/python -m transport.acquire`. That only adds a timestamped folder under `data/raw/`. A rebuild from it stops before writing anything, because the published settings and results belong to the frozen snapshot. A study on newer data needs its own release.
 
 The [v1.0.0 release](https://github.com/milanshaji1/gold-coast-transport-evidence/releases/tag/v1.0.0) contains the exact raw inputs, the source manifest and these attributions. The raw dataset is kept out of Git. Failed incomplete acquisitions have no manifest and are not analysis inputs.

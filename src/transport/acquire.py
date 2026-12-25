@@ -117,6 +117,7 @@ def snapshot_manifest(rows, metadata, sources):
 
 
 def acquire(root):
+    """Save the source's current data in a new raw folder. Nothing else is written."""
     raw = root / "data/raw" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     raw.mkdir(parents=True, exist_ok=False)
     sources = []
@@ -145,8 +146,7 @@ def acquire(root):
         raw / "manifest.json",
         snapshot_manifest(rows, metadata, sources) | {"boundary_requested_crs": "EPSG:7844"},
     )
-    rebuild(root, raw)
-    print(raw, flush=True)
+    print(f"Saved {raw}. The published snapshot is unchanged.", flush=True)
     return raw
 
 
@@ -202,7 +202,15 @@ def read_snapshot(raw):
 
 
 def rebuild(root, raw):
+    """Clean one saved snapshot. Refuses any but the published one, before writing anything."""
     manifest, rows = read_snapshot(raw)
+    freeze = root / "evidence/freeze.json"
+    if freeze.exists():
+        published = json.loads(freeze.read_text())["contract"]["snapshot_id"]
+        if manifest["snapshot_id"] != published:
+            raise ValueError(
+                f"the published results use snapshot {published}, not {manifest['snapshot_id']}"
+            )
     good, bad, quality = validate(rows)
     out = root / "data/curated"
     out.mkdir(exist_ok=True)

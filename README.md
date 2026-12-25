@@ -86,9 +86,15 @@ export PYTHONPATH=src
 .venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
-Then open http://127.0.0.1:8765. The rebuild reproduces the published files exactly, and the pipeline refuses to continue if the frozen settings or the 2024 result would change. Running `transport.acquire` with no argument downloads fresh data into a new snapshot; the frozen checks will reject it rather than quietly replace the 2024 result.
+Then open http://127.0.0.1:8765. The rebuild reproduces the published files exactly, and the pipeline refuses to continue if the frozen settings or the 2024 result would change. Running `transport.acquire` with no argument saves the source's current data in a new folder under `data/raw/` and changes nothing else. A rebuild from any other snapshot stops before it writes a file.
 
-The tests recompute every 2025 figure from `evidence/forward-2025-crashes.csv`, so that needs no download. To download the source's current 2025 rows and score the lists on them:
+The tests recompute the 2024 and 2025 results from the CSV files in this repository, so they need no download. You can check the main result in SQL the same way:
+
+```sh
+.venv/bin/python -c "import duckdb; print(duckdb.sql(open('sql/headline_check.sql').read()))"
+```
+
+To download the source's current 2025 rows and score the lists on them:
 
 ```sh
 .venv/bin/python -m transport.forward download
@@ -103,7 +109,7 @@ If the source has changed since the published check, this stops instead of repla
 |---|---|
 | `src/transport/` | The pipeline, analysis, road context and MCP server |
 | `tests/` | Python tests with small hand-checked fixtures |
-| `sql/` | DuckDB schema and the BigQuery reconciliation query |
+| `sql/` | DuckDB schema, a DuckDB check of the main result and the BigQuery reconciliation query |
 | `site/` | The dashboard (static HTML, CSS and JavaScript) and its data |
 | `exports/` | Analysis outputs and the CSVs loaded into BigQuery and Power BI |
 | `powerbi/` | The Power BI model: tables, relationships, DAX measures and Power Query steps |

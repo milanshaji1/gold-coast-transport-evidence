@@ -11,11 +11,14 @@ import tomllib
 from html import unescape
 from pathlib import Path
 
-import pandas as pd
 import pytest
+
+from transport.pipeline import DESIGN
 
 ROOT = Path(__file__).resolve().parents[1]
 BRIEFS = ["docs/decision-brief.md", "site/decision-brief.md", "site/decision-brief.html"]
+NOTES = ["methods", "platforms", "sources", "quality-checks", "mcp-tools"]
+NUMBER = r"\d[\d,]*(?:\.\d+)?"
 
 
 def prose(name):
@@ -24,25 +27,134 @@ def prose(name):
     return " ".join(unescape(text).replace("**", "").split())
 
 
-@pytest.fixture(scope="module")
-def events():
-    return pd.read_csv(ROOT / "exports/cloud/events.csv")
-
-
-@pytest.fixture(scope="module")
-def roads():
-    return json.loads((ROOT / "exports/roads.json").read_text())
-
-
-@pytest.fixture(scope="module")
-def forward():
-    return json.loads((ROOT / "evidence/forward-2025.json").read_text())
-
-
 def score(forward, list_name, period, k=20):
     return next(
         s for s in forward["scores"] if (s["list"], s["period"], s["k"]) == (list_name, period, k)
     )
+
+
+def numbers(text):
+    return tuple(float(n.replace(",", "")) for n in re.findall(NUMBER, text))
+
+
+def close_to_any(text, values):
+    """Whether a printed figure is one of the values at the precision it is printed to."""
+    decimals = len(text.partition(".")[2])
+    return any(f"{value:.{decimals}f}" == text for value in values)
+
+
+@pytest.fixture(scope="module")
+def known(events, results, roads, forward):
+    """Every count, share and multiple that the data files support."""
+
+    def read(name):
+        return json.loads((ROOT / name).read_text())
+
+    yearly = events.groupby("year").agg(
+        crashes=("crash_id", "size"),
+        serious=("serious", "sum"),
+        people=("serious_casualties", "sum"),
+    )
+    fatal = events[(events.year == 2024) & (events.severity == "Fatal")]
+    quality, revised = results["quality"], forward["revision_2024"]
+    managers = roads["managers"]
+    evaluation, scores, area = results["evaluation"], forward["scores"], roads["concentration"]
+    counts = {(r["numerator"], r["denominator"]) for r in evaluation}
+    for s in scores:
+        counts |= {(s[key], s["serious_crashes"]) for key in ("caught", "caught_by_all")}
+    counts |= {
+        (managers["shortlist_cells"]["state"], roads["k"]),
+        tuple(yearly.crashes),
+        tuple(yearly.loc[2024]),
+        (len(fatal), int(fatal.serious.sum()), int(fatal.serious_casualties.sum())),
+        tuple(DESIGN["eps_candidates"]),
+        tuple(DESIGN["min_samples_candidates"]),
+    }
+    for name in ("final-tool-results", "final-tool-results-original-scoring"):
+        tools = read(f"evidence/ai/{name}.json")
+        counts.add((tools["passed"], tools["cases"]))
+    shares = [r["capture_pct"] for r in evaluation] + [s["share_pct"] for s in scores]
+    shares += [100 * managers[key]["state_share"] for key in managers if "training" in key]
+    shares += [r["area_share_pct"] for r in area if r["k"] == 20]
+    shares += [100 * results["uncertainty"]["training_zero_fraction"]]
+    shares += [80, 90, 95]  # The uncertainty model's rejection rule and the interval levels.
+    shares += [0, 10, 20]  # The scale above the intervals on the page.
+    multiples = [r[key] for r in area for key in r if key.startswith("times") and r["k"] == 20]
+    for s in (s for s in scores if (s["list"], s["k"]) == ("all", 20)):
+        multiples += [s["times_city_average"], s["times_active_average"]]
+    return {
+        "counts": counts,
+        "shares": shares,
+        "intervals": [(s["low_pct"], s["high_pct"]) for s in scores],
+        "multiples": multiples,
+        "totals": [
+            quality["analysis_crashes"],
+            quality["serious_crashes"],
+            quality["serious_casualties"],
+            quality["grid_cells"],
+            read("evidence/quality.json")["accepted_rows"],
+            read("evidence/forward-2025-manifest.json")["row_count"],
+            roads["active_squares"]["squares"],
+            roads["total_area_km2"],
+            forward["crashes"]["casualty_crashes"],
+            *revised["casualty_crashes"].values(),
+            *yearly.crashes,
+            *(s["serious_crashes"] for s in scores),
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    "name", ["README.md", "site/index.html", *BRIEFS, *(f"docs/{n}.md" for n in NOTES)]
+)
+def test_every_figure_in_the_text_comes_from_the_data(known, name):
+    text = prose(name)
+    counts = re.findall(rf"(?<![\d.,]){NUMBER}(?:(?: of (?:the |top )*| ?/ ?){NUMBER})+", text)
+    assert [c for c in counts if numbers(c) not in known["counts"]] == []
+    shares = re.findall(rf"({NUMBER})%", text)
+    ends = {high for _, high in re.findall(rf"({NUMBER}) to ({NUMBER})%", text)}
+    assert [s for s in shares if s not in ends and not close_to_any(s, known["shares"])] == []
+    for pair in re.findall(rf"({NUMBER}) to ({NUMBER})%", text):
+        assert any(
+            all(close_to_any(end, [value]) for end, value in zip(pair, interval, strict=True))
+            for interval in known["intervals"]
+        ), pair
+    multiples = re.findall(rf"({NUMBER}) times", text)
+    assert [m for m in multiples if not close_to_any(m, known["multiples"])] == []
+    totals = [n.replace(",", "") for n in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", text)]
+    assert [t for t in totals if not close_to_any(t, known["totals"])] == []
+
+
+@pytest.mark.parametrize("name", ["README.md", *BRIEFS])
+def test_the_main_2024_result_is_stated_correctly(results, roads, name):
+    text = prose(name).replace("of the ", "of ")
+    scores = {(r["method"], r["k"]): r for r in results["evaluation"]}
+    top, area = scores["count", 20], next(r for r in roads["concentration"] if r["k"] == 20)
+    assert f"{area['area_share_pct']:.2f}% of city" in text.replace("the ", "")
+    assert (
+        f"held {top['numerator']} of {top['denominator']} serious crashes in 2024"
+        f" ({top['capture_pct']:.1f}%)" in text
+    )
+    assert f"would hold about {area['expected_if_spread_by_area']:.1f}." in text
+    council = next(m for m in roads["by_manager"] if m["manager"] == "council")
+    own = next(b for b in council["budgets"] if b["k"] == 20)
+    assert (
+        f"caught {own['captured_by_own_shortlist']} of {council['holdout_serious']} serious "
+        "crashes on council roads in 2024, "
+        f"against {own['captured_by_combined_shortlist']} for the combined list" in text
+    )
+
+
+@pytest.mark.parametrize("name", BRIEFS)
+def test_the_method_table_matches_the_2024_result(results, name):
+    text = prose(name).replace("|", " ")
+    for method, label in {"count": "Simple counts", "density": "DBSCAN clustering"}.items():
+        row = " ".join(
+            f"{r['numerator']} / {r['denominator']} ({r['capture_pct']:.2f}%)"
+            for r in results["evaluation"]
+            if r["method"] == method
+        )
+        assert f"{label} {row}" in " ".join(text.split())
 
 
 @pytest.mark.parametrize("name", BRIEFS)
