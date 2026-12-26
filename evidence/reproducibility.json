@@ -1,51 +1,76 @@
 {
   "status": "passed",
-  "recorded_utc": "2026-10-05T22:36:03.736673+00:00",
-  "code_commit": "d2dc03db236f141b78c1874ead969ec85134f085",
+  "recorded_utc": "2026-12-26T15:33:30.878862+00:00",
+  "code_commit": "ccb26f507789f2294356cb82a0cf5ff44a42b8e5",
   "snapshot_id": "8c293a52745057c4",
   "release_sha256": "62661bb1f4116e86be3249173d263aded3a21d110a592fd0f47a2d1ed6e65a55",
   "result_sha256": "10506948d84139f3d27f92323d989160726d3f577e23ebd3cf1f9a5ea5e36023",
   "same_as_recorded": true,
-  "site_exports_identical": {
-    "source-manifest.json": true,
-    "clusters.geojson": true,
-    "results.json": true,
-    "shortlist.geojson": true,
-    "shortlist.csv": true,
-    "roads.json": true,
-    "boundary.geojson": true,
-    "monthly.csv": true
+  "files_identical": {
+    "exports/boundary.geojson": true,
+    "exports/cloud/cells.csv": true,
+    "exports/cloud/events.csv": true,
+    "exports/cloud/load-manifest.json": true,
+    "exports/cloud/monthly.csv": true,
+    "exports/clusters.geojson": true,
+    "exports/monthly.csv": true,
+    "exports/results.json": true,
+    "exports/road-authority.csv": true,
+    "exports/roads.json": true,
+    "exports/shortlist.csv": true,
+    "exports/shortlist.geojson": true,
+    "site/data/boundary.geojson": true,
+    "site/data/clusters.geojson": true,
+    "site/data/forward-2025.json": true,
+    "site/data/monthly.csv": true,
+    "site/data/results.json": true,
+    "site/data/roads.json": true,
+    "site/data/sensitivity.json": true,
+    "site/data/shortlist.csv": true,
+    "site/data/shortlist.geojson": true,
+    "site/data/source-manifest.json": true,
+    "evidence/sensitivity.json": true
   },
   "commands": [
     {
       "command": "python -m transport.acquire data/raw/20261004T151205Z",
       "exit_code": 0,
-      "seconds": 2.338
+      "seconds": 2.362
     },
     {
       "command": "python -m transport.pipeline freeze",
       "exit_code": 0,
-      "seconds": 4.91
+      "seconds": 5.0
     },
     {
       "command": "python -m transport.pipeline evaluate",
       "exit_code": 0,
-      "seconds": 5.14
+      "seconds": 5.088
     },
     {
       "command": "python -m transport.map_layers",
       "exit_code": 0,
-      "seconds": 4.957
+      "seconds": 4.915
     },
     {
       "command": "python -m transport.roads",
       "exit_code": 0,
-      "seconds": 5.694
+      "seconds": 5.663
+    },
+    {
+      "command": "python -m transport.cloud_export",
+      "exit_code": 0,
+      "seconds": 0.571
+    },
+    {
+      "command": "python -m transport.sensitivity",
+      "exit_code": 0,
+      "seconds": 1.528
     },
     {
       "command": "python -m transport.exports",
       "exit_code": 0,
-      "seconds": 0.337
+      "seconds": 0.353
     }
   ],
   "scope": "Fresh code extraction and frozen data archive, existing pinned runtime reused; no upstream network calls. Raw hashes, curated data, frozen settings and results checked for equality. The original download was a single pass."
