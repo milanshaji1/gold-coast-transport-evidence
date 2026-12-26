@@ -8,6 +8,7 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 
 - **Formatting and lint:** `ruff format --check`, `ruff check` and Prettier keep the Python and dashboard code in one readable style.
 - **Python tests (pytest):** small hand-checked fixtures for pagination, row validation, duplicates, grid edges, map projection, ranking ties, capture counts, the uncertainty model, exports, road context and the MCP tool limits.
+- **MCP server:** a test starts the server with the configuration from the [docs](mcp-tools.md) and asks it for the main result, the squares and twelve things it should refuse. Each refusal must say why.
 - **Ties and a simpler ranking:** `evidence/sensitivity.json` is written again from the CSV files and must come out the same. The tie ranges are also checked against every possible choice of tied squares.
 - **Test-year leak:** a small fixture puts all of 2024's serious crashes in a square that was quiet before. That may change the score, but not the DBSCAN settings or the ranking. The years in the code must also match `evidence/freeze.json`.
 - **Published numbers:** the 2024 ranking, scores, road-manager lists and area figures are recomputed from the CSV files in `exports/`. Every "55 of 695", percentage and "times" in the README, the dashboard page, the brief and these notes must match a value in the data files.

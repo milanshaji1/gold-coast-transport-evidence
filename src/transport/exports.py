@@ -63,6 +63,9 @@ def export_site(source, target, evidence):
     for name in ["source-manifest.json", "forward-2025.json", "sensitivity.json"]:
         parsed[name] = strict_json(evidence / name)
     result = parsed["results.json"]
+    # Always 0 in this ranking, so a reader would take it for "no clustered crashes".
+    for square in result["shortlist"]:
+        square.pop("density_count", None)
     if parsed["clusters.geojson"].get("snapshot_id") != result["snapshot_id"]:
         raise ValueError("cluster export snapshot mismatch")
     if parsed["roads.json"].get("snapshot_id") != result["snapshot_id"]:

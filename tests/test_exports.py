@@ -50,6 +50,10 @@ def test_export_preserves_canonical_counts_and_rejects_nan(tmp_path):
     shortlist = pd.read_csv(tmp_path / "web/shortlist.csv")
     assert shortlist.cell_id.tolist() == ["1_2"]
     assert "density_count" not in shortlist.columns
+    assert (
+        "density_count"
+        not in json.loads((tmp_path / "web/results.json").read_text())["shortlist"][0]
+    )
     assert shortlist.main_roads.tolist() == ["Pacific Hwy & Hope Island Rd"]
     assert shortlist.road_manager.tolist() == ["State-controlled (TMR)"]
     assert json.loads((tmp_path / "web/source-manifest.json").read_text())["snapshot_id"] == "test"
