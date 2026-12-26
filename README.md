@@ -68,7 +68,7 @@ You need Python 3.12+ and Node.js 24+.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check .
 node --test "site/*.test.js" "tests/*.test.mjs"
