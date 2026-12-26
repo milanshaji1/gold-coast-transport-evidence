@@ -26,7 +26,7 @@ The checks look at outputs, not at the code itself:
 2. The cleaned table must exactly equal a fresh derivation from those raw files.
 3. `pipeline freeze` must reproduce `evidence/freeze.json` exactly: the DBSCAN settings chosen on 2023.
 4. `pipeline evaluate` must reproduce `evidence/results.json` exactly: the 2024 result.
-5. `scripts/verify_rebuild.py` copies the committed code and the v1.0.0 data archive into an empty folder, reruns every step and compares each dashboard data file byte for byte. The latest run is in `evidence/reproducibility.json`.
+5. `scripts/verify_rebuild.py` copies the committed code and the v1.0.0 data archive into an empty folder, deletes every published data file, reruns every step and compares the new files with the published ones byte for byte. That includes the files Power BI and BigQuery read. The latest run is in `evidence/reproducibility.json`.
 
 Any code change that alters a result fails step 3, 4 or 5. Version 1.0.0 also fingerprinted the source files, which added no protection beyond this and meant the code couldn't be reformatted. Version 1.1.0 removed it, reformatted the code and removed unused BigQuery client packages from `requirements.lock`. The frozen settings and the 2024 result came out identical.
 

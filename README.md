@@ -86,6 +86,7 @@ export PYTHONPATH=src
 .venv/bin/python -m transport.pipeline evaluate
 .venv/bin/python -m transport.map_layers
 .venv/bin/python -m transport.roads
+.venv/bin/python -m transport.cloud_export
 .venv/bin/python -m transport.sensitivity
 .venv/bin/python -m transport.exports
 .venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory site
