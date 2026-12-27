@@ -1,4 +1,15 @@
 {
+  "active_squares": {
+    "area_km2": 309.21465209010853,
+    "area_share_pct": 22.480163470364914,
+    "definition": "At least one casualty crash of any severity in these years",
+    "holdout_serious": 629,
+    "squares": 1269,
+    "years": [
+      2020,
+      2023
+    ]
+  },
   "by_manager": [
     {
       "budgets": [
@@ -3886,27 +3897,39 @@
   },
   "concentration": [
     {
+      "active_area_share_pct": 0.78915251781107,
       "area_km2": 2.440175212409832,
       "area_share_pct": 0.17740277603442914,
       "capture_pct": 4.316546762589928,
       "expected_if_spread_by_area": 1.2329492934392825,
+      "expected_if_spread_over_active": 5.484609998786937,
       "k": 10,
+      "times_active_average": 5.4698510936302265,
+      "times_active_average_inside_only": 6.043794133661379,
       "times_city_average": 24.33190088159726
     },
     {
+      "active_area_share_pct": 1.5601923654963108,
       "area_km2": 4.824343394905852,
       "area_share_pct": 0.35073379421572387,
       "capture_pct": 7.913669064748201,
       "expected_if_spread_by_area": 2.4375998697992807,
+      "expected_if_spread_over_active": 10.843336940199361,
       "k": 20,
+      "times_active_average": 5.072239321098584,
+      "times_active_average_inside_only": 5.60446157100718,
       "times_city_average": 22.563178100484908
     },
     {
+      "active_area_share_pct": 3.165952145647223,
       "area_km2": 9.789587912502387,
       "area_share_pct": 0.7117112177350213,
       "capture_pct": 11.798561151079136,
       "expected_if_spread_by_area": 4.946392963258398,
+      "expected_if_spread_over_active": 22.0033674122482,
       "k": 40,
+      "times_active_average": 3.726702302591857,
+      "times_active_average_inside_only": 4.117739428142036,
       "times_city_average": 16.577736667727898
     }
   ],

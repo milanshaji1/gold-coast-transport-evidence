@@ -7,13 +7,13 @@ import numpy as np
 from sklearn.cluster import DBSCAN
 
 from transport.acquire import dump
-from transport.pipeline import load
+from transport.pipeline import DESIGN, load
 
 
 def training_clusters(points, eps, min_samples):
     if points.crs.to_epsg() != 7856:
         raise ValueError("projected metres required")
-    p = points[points.year.between(2021, 2023) & points.serious].copy()
+    p = points[points.year.isin(DESIGN["refit_years"]) & points.serious].copy()
     p = p[p.geometry.notna() & ~p.geometry.is_empty].copy()
     p = p[np.isfinite(p.geometry.x) & np.isfinite(p.geometry.y)].copy()
     if p.crash_id.duplicated().any():
@@ -54,7 +54,7 @@ def export_clusters(root):
     if summary != result["clusters"]:
         raise ValueError("presentation clusters differ from frozen evaluation")
     geo["snapshot_id"] = result["snapshot_id"]
-    geo["period"] = [2021, 2023]
+    geo["period"] = [DESIGN["refit_years"][0], DESIGN["refit_years"][-1]]
     geo["method"] = (
         "DBSCAN training serious events; noise=-1; overlapping points remain distinct events"
     )

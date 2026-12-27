@@ -10,7 +10,14 @@ from pathlib import Path
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
-ALLOWED = {"aggregate_stats", "inspect_area", "quality_provenance", "search_documents"}
+ALLOWED = {
+    "aggregate_stats",
+    "inspect_area",
+    "quality_provenance",
+    "search_documents",
+    "shortlist",
+    "shortlist_scores",
+}
 
 
 async def call_tools(calls):
@@ -53,6 +60,7 @@ if __name__ == "__main__":
         json.loads(sys.argv[1])
         if len(sys.argv) > 1
         else [
+            {"name": "shortlist_scores", "arguments": {}},
             {"name": "aggregate_stats", "arguments": {"start_year": 2024, "end_year": 2024}},
             {"name": "quality_provenance", "arguments": {}},
         ]

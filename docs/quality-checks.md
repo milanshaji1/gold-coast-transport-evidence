@@ -8,7 +8,14 @@ Every push to `main` runs these in GitHub Actions before the dashboard is deploy
 
 - **Formatting and lint:** `ruff format --check`, `ruff check` and Prettier keep the Python and dashboard code in one readable style.
 - **Python tests (pytest):** small hand-checked fixtures for pagination, row validation, duplicates, grid edges, map projection, ranking ties, capture counts, the uncertainty model, exports, road context and the MCP tool limits.
-- **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists.
+- **MCP server:** a test starts the server with the configuration from the [docs](mcp-tools.md) and asks it for the main result, the squares and twelve things it should refuse. Each refusal must say why.
+- **Ties and a simpler ranking:** `evidence/sensitivity.json` is written again from the CSV files and must come out the same. The tie ranges are also checked against every possible choice of tied squares.
+- **Test-year leak:** a small fixture puts all of 2024's serious crashes in a square that was quiet before. That may change the score, but not the DBSCAN settings or the ranking. The years in the code must also match `evidence/freeze.json`.
+- **Published numbers:** the 2024 ranking, scores, road-manager lists and area figures are recomputed from the CSV files in `exports/`. Every "55 of 695", percentage and "times" in the README, the dashboard page, the brief and these notes must match a value in the data files.
+- **SQL check:** `sql/headline_check.sql` works out the 2024 and 2025 results again in DuckDB from the same CSV files.
+- **JavaScript tests (node --test):** the dashboard's count filters, the method comparison lookup, road-manager labels and the council/state shortlists. Another test checks that the three road-manager colours stay apart for readers with red-green colour blindness.
+- **Dashboard tests in Chrome:** the real page is opened at desktop and phone sizes. Every square on every list must be in view, a phone must be able to scroll past the map and pick a square, and the results must still show when the map or one of its layers can't load.
+- **2025 check:** every published 2025 count, percentage, interval and p value is recomputed from `evidence/forward-2025-crashes.csv`, and the scored squares must be the frozen lists.
 - **Full-data test:** one test reconciles the real snapshot (8,142 crashes, 3,407 serious crashes, 4,079 people killed or hospitalised). It runs only when the frozen data has been downloaded, so CI never fetches changing external data.
 
 ## How rebuilds are protected
@@ -19,9 +26,11 @@ The checks look at outputs, not at the code itself:
 2. The cleaned table must exactly equal a fresh derivation from those raw files.
 3. `pipeline freeze` must reproduce `evidence/freeze.json` exactly: the DBSCAN settings chosen on 2023.
 4. `pipeline evaluate` must reproduce `evidence/results.json` exactly: the 2024 result.
-5. `scripts/verify_rebuild.py` copies the committed code and the v1.0.0 data archive into an empty folder, reruns every step and compares each dashboard data file byte for byte. The latest run is in `evidence/reproducibility.json`.
+5. `scripts/verify_rebuild.py` copies the committed code and the v1.0.0 data archive into an empty folder, deletes every published data file, reruns every step and compares the new files with the published ones byte for byte. That includes the files Power BI and BigQuery read. The latest run is in `evidence/reproducibility.json`.
 
-Any code change that alters a result fails step 3, 4 or 5. Version 1.0.0 also fingerprinted the source files, which added no protection beyond this and meant the code couldn't be reformatted. Version 1.1.0 removed it, reformatted the code and removed unused BigQuery client packages from `requirements.lock`. The frozen settings and the 2024 result came out identical.
+Any code change that alters a result fails step 3, 4 or 5. Version 1.0.0 also fingerprinted the source files, which added no protection beyond this and meant the code couldn't be reformatted. Version 1.1.0 removed it, reformatted the code and removed unused BigQuery client packages from the pinned requirements. The frozen settings and the 2024 result came out identical.
+
+`requirements.txt` pins every package, and Dependabot proposes updates once a month. CI recomputes the published numbers, but it doesn't run the full rebuild. Run `scripts/verify_rebuild.py` before merging an update to pandas, GeoPandas, Shapely, pyproj or pyogrio.
 
 ## Fixes from code review
 
@@ -33,6 +42,8 @@ Any code change that alters a result fails step 3, 4 or 5. Version 1.0.0 also fi
 | Re-running the MCP tool evaluation could overwrite the original results | Reruns write new, uniquely named files to `evidence/ai/regressions/` and first check that the 30 cases and the documents match the originals. The original result files are never rewritten. |
 | Crashes with missing coordinates were counted as boundary disagreements | They are now counted separately. This snapshot has none, so the published numbers didn't change. |
 | Dashboard downloads could go stale | Every dashboard data file is exported in one validated step from the canonical results. |
+| Downloading fresh data replaced the published snapshot's manifest and quality record | A download now only adds a raw folder, and a rebuild from any other snapshot stops before it writes a file. |
+| Training on 2024, or a wrong number in the text, passed the tests | The leak and published-number tests above now fail in both cases. |
 
 None of these fixes changed a method, a setting, the 2024 test year or a result.
 
@@ -42,8 +53,21 @@ None of these fixes changed a method, a setting, the 2024 test year or a result.
 - The original download was a single pass. Its raw bytes, hashes and row counts are kept, but a second pass can't be done retroactively. Downloading again would create a new snapshot.
 - The MCP tool score is 29/30 with a corrected scorer. The original 17/30 scoring is kept next to it (see [MCP tools](mcp-tools.md)).
 - The road-manager breakdown and the area-concentration figures (`exports/roads.json`) were added after the 2024 evaluation. They describe the frozen shortlist and don't change it.
+- Ties for the last places on a list are broken by square ID, so part of the council and state scores is arbitrary. The [methods](methods.md#ties) give the range for every list.
+- The 2025 figures come from a file the publisher still calls preliminary for its latest 12 months. January to June 2025 was already in the frozen snapshot, so only July to December was unseen when the lists were released.
 
 ## Dashboard checks
+
+**25 December 2026, version 1.2.0** (local copy of `site/`, headless Chrome; the tests above now repeat most of this):
+
+- The map library is kept in this repository instead of being loaded from another site. If it fails to load, the text, menus and tables still work.
+- Changing the list or the number of squares now zooms the map to fit them. Before, some squares could be off the map, and some sat under the zoom buttons.
+- On a phone, one finger scrolls the page and two move the map. The first tap zooms in and the next one picks a square, because the squares start out smaller than a fingertip.
+- The city outline the page downloads now has about a seventh of the points. It stays within 17 m of the full outline, which is still in `exports/`.
+- The page has no sideways scroll at 320, 390, 768 and 1440 px wide.
+- Phone sizes and touch were simulated on a computer, not tried on a real phone. Only Chrome was used.
+
+`node scripts/page_images.mjs` retakes the README picture and the one shown with shared links.
 
 **6 October 2026, version 1.1.0** (local copy of `site/`, Chrome):
 

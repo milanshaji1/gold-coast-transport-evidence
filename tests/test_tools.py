@@ -22,6 +22,9 @@ def tools():
             "quality": {"analysis_crashes": 2},
         },
         [],
+        roads={},
+        forward={},
+        sensitivity={},
     )
 
 

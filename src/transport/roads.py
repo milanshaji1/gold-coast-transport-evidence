@@ -10,11 +10,13 @@ from pathlib import Path
 import pandas as pd
 
 from transport.acquire import dump, read_snapshot
-from transport.pipeline import load
+from transport.pipeline import DESIGN, PERIOD, load
 
 AUTHORITY = {"State-controlled": "state", "Locally-controlled": "council"}
-TRAIN = (2021, 2023)
-HOLDOUT = 2024
+TRAIN = (DESIGN["refit_years"][0], DESIGN["refit_years"][-1])
+HOLDOUT = DESIGN["holdout_year"]
+# Every year before the test year: a square is "active" if it had any casualty crash in them.
+ACTIVE = (PERIOD[0], HOLDOUT - 1)
 
 
 def road_fields(rows):
@@ -82,9 +84,16 @@ def road_context(points, grid, results, k=20, budgets=(10, 20, 40)):
     train = serious[serious.year.between(*TRAIN)]
     test = serious[serious.year == HOLDOUT]
     total_area = float(grid.clipped_area_km2.sum())
+    # The boundary takes in open water and national park, where crashes hardly happen, so the
+    # comparison by area is also made against active squares only.
+    active = points[points.geocoded & points.year.between(*ACTIVE)].cell_id.dropna().unique()
+    active_area = float(grid[grid.cell_id.isin(active)].clipped_area_km2.sum())
+    active_holdout = int(test.cell_id.isin(active).sum())
     concentration = []
     for row in (r for r in results["evaluation"] if r["method"] == "count"):
         share = row["clipped_area_km2"] / total_area
+        active_share = row["clipped_area_km2"] / active_area
+        times_active = row["capture_pct"] / (100 * active_share)
         concentration.append(
             {
                 "k": row["k"],
@@ -93,6 +102,11 @@ def road_context(points, grid, results, k=20, budgets=(10, 20, 40)):
                 "capture_pct": row["capture_pct"],
                 "times_city_average": row["capture_pct"] / (100 * share),
                 "expected_if_spread_by_area": row["denominator"] * share,
+                "active_area_share_pct": 100 * active_share,
+                "times_active_average": times_active,
+                "expected_if_spread_over_active": row["denominator"] * active_share,
+                # The same comparison without the test-year crashes that fell in inactive squares.
+                "times_active_average_inside_only": times_active * len(test) / active_holdout,
             }
         )
     combined = [s["cell_id"] for s in results["shortlist"]]
@@ -144,6 +158,14 @@ def road_context(points, grid, results, k=20, budgets=(10, 20, 40)):
         "holdout_year": HOLDOUT,
         "note": "Added after the 2024 evaluation. Describes the frozen shortlist; it was not used to choose it.",
         "total_area_km2": total_area,
+        "active_squares": {
+            "definition": "At least one casualty crash of any severity in these years",
+            "years": list(ACTIVE),
+            "squares": len(active),
+            "area_km2": active_area,
+            "area_share_pct": 100 * active_area / total_area,
+            "holdout_serious": active_holdout,
+        },
         "concentration": concentration,
         "managers": {
             "citywide_training": authority_split(train),
@@ -170,6 +192,8 @@ def export_roads(root):
     results = json.loads((root / "evidence/results.json").read_text())
     context = road_context(joined, grid, results)
     dump(root / "exports/roads.json", context)
+    # The published crash list has no road manager, so this lets anyone recheck those scores.
+    joined[["crash_id", "authority"]].to_csv(root / "exports/road-authority.csv", index=False)
     return context
 
 

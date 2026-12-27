@@ -1,5 +1,6 @@
 import geopandas as gpd
 import pandas as pd
+import pytest
 from shapely.geometry import box
 
 from transport.roads import road_context, road_fields
@@ -111,6 +112,55 @@ def test_concentration_compares_capture_with_area_share():
     assert c["total_area_km2"] == 1
     assert len(c["concentration"]) == 1
     assert round(c["concentration"][0]["times_city_average"], 6) == round((100 / 3) / 25, 6)
+
+
+def test_area_multiple_is_also_given_against_squares_that_have_crashes():
+    # 16 squares, but only three had a casualty crash of any kind before 2024.
+    grid = make_grid(gpd.GeoDataFrame(geometry=[box(530000, 6900000, 532000, 6902000)], crs=7856))
+    crashes = pd.DataFrame(
+        [
+            ["a", 2021, True, "1060_13800"],
+            ["b", 2022, True, "1060_13800"],
+            ["c", 2020, False, "1061_13800"],
+            ["d", 2023, False, "1062_13800"],
+            ["e", 2024, True, "1060_13800"],
+            ["f", 2024, True, "1060_13800"],
+            ["g", 2024, True, "1061_13800"],
+            ["h", 2024, True, "1063_13800"],
+        ],
+        columns=["crash_id", "year", "serious", "cell_id"],
+    ).assign(
+        geocoded=True,
+        authority="council",
+        street="Marine Pde",
+        cross_street="",
+        state_road="",
+        suburb="Southport",
+    )
+    results = {
+        "snapshot_id": "fixture",
+        "shortlist": [{"cell_id": "1060_13800"}],
+        "evaluation": [
+            {
+                "method": "count",
+                "k": 1,
+                "clipped_area_km2": 0.25,
+                "capture_pct": 50.0,
+                "denominator": 4,
+            }
+        ],
+    }
+    context = road_context(crashes, grid, results, k=1, budgets=(1,))
+    row = context["concentration"][0]
+    # Half the crashes in 1/16 of the city, or in 1/3 of the squares that have crashes.
+    assert row["times_city_average"] == pytest.approx(8)
+    assert row["times_active_average"] == pytest.approx(1.5)
+    assert row["expected_if_spread_over_active"] == pytest.approx(4 / 3)
+    active = context["active_squares"]
+    assert (active["squares"], active["area_km2"], active["area_share_pct"]) == (3, 0.75, 18.75)
+    # One 2024 crash was in a square with no earlier crash, so it is outside the active squares.
+    assert active["holdout_serious"] == 3
+    assert row["times_active_average_inside_only"] == pytest.approx(2)
 
 
 def test_each_manager_gets_its_own_ranking_and_holdout_denominator():

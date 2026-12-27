@@ -13,28 +13,29 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Install pinned dependencies
-        run: python -m pip install -r requirements.lock
+        run: python -m pip install -r requirements.txt
       - name: Check Python formatting and lint
         run: |
           ruff format --check .
           ruff check .
       - name: Check dashboard formatting
-        run: npx --yes prettier@3.9.9 --check site
+        run: npx --yes prettier@3.9.9 --check site "{scripts,tests}/*.mjs"
       - name: Python tests
         run: python -m pytest -q
       - name: JavaScript tests
         run: |
-          node --test site/metrics.test.js
           node --check site/app.js
-      - uses: actions/upload-pages-artifact@v4
+          node --check site/map.js
+          node --test "site/*.test.js" "tests/*.test.mjs"
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
@@ -49,5 +50,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

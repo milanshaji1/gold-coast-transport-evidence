@@ -12,6 +12,7 @@ from transport.ingest import collect_pages, validate
 from transport.warehouse import build_warehouse
 
 CRASH_API = "https://www.data.qld.gov.au/api/3/action/"
+CRASHES = "crash-data-from-queensland-roads"
 RESOURCE = "e88943c0-5968-4972-a15f-38e120d72ec0"
 BOUNDARY = "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/1"
 
@@ -31,10 +32,12 @@ def dump(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 
-def acquire(root):
-    raw = root / "data/raw" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    raw.mkdir(parents=True, exist_ok=False)
-    sources = []
+def dataset_url(name):
+    return CRASH_API + "package_show?" + urlencode({"id": name})
+
+
+def recorder(raw, sources):
+    """A function that downloads a URL, keeps the exact bytes and adds their hash to sources."""
 
     def save(name, url):
         content = download(url)
@@ -50,68 +53,76 @@ def acquire(root):
         )
         return json.loads(content)
 
-    metadata = save(
-        "crash_metadata.json",
-        CRASH_API + "package_show?" + urlencode({"id": "crash-data-from-queensland-roads"}),
-    )
+    return save
 
-    def page(offset, limit):
-        result = save(
-            f"crashes_{offset:06d}.json",
-            CRASH_API
-            + "datastore_search?"
-            + urlencode(
-                {
-                    "resource_id": RESOURCE,
-                    "filters": json.dumps({"Loc_Local_Government_Area": "Gold Coast City"}),
-                    "sort": "_id asc",
-                    "offset": offset,
-                    "limit": limit,
-                }
-            ),
-        )
-        print(
-            f"Acquired offset {offset}: {len(result.get('result', {}).get('records', []))} rows",
-            flush=True,
-        )
-        return result
 
-    rows = collect_pages(page)
-    after = save(
-        "crash_metadata_after.json",
-        CRASH_API + "package_show?" + urlencode({"id": "crash-data-from-queensland-roads"}),
-    )
-    before_resource = next(r for r in metadata["result"]["resources"] if r["id"] == RESOURCE)
-    after_resource = next(r for r in after["result"]["resources"] if r["id"] == RESOURCE)
-    verify_resource_version(before_resource, after_resource)
+def download_crashes(save, filters):
+    """Every matching crash row, read twice, plus the dataset's metadata.
 
-    # Datastore has no snapshot token: compare a second complete sorted pass.
-    def confirm_page(offset, limit):
-        return save(
-            f"verify_{offset:06d}.json",
-            CRASH_API
-            + "datastore_search?"
-            + urlencode(
-                {
-                    "resource_id": RESOURCE,
-                    "filters": json.dumps({"Loc_Local_Government_Area": "Gold Coast City"}),
-                    "sort": "_id asc",
-                    "offset": offset,
-                    "limit": limit,
-                }
-            ),
-        )
+    The datastore has no snapshot token, so this compares two complete sorted passes and
+    checks that the publisher's file version stays the same throughout.
+    """
 
-    confirmed = collect_pages(confirm_page)
-    verify_page_content(rows, confirmed)
-    final_metadata = save(
-        "crash_metadata_confirmed.json",
-        CRASH_API + "package_show?" + urlencode({"id": "crash-data-from-queensland-roads"}),
-    )
-    verify_resource_version(
-        before_resource,
-        next(r for r in final_metadata["result"]["resources"] if r["id"] == RESOURCE),
-    )
+    def pages(prefix):
+        def page(offset, limit):
+            result = save(
+                f"{prefix}_{offset:06d}.json",
+                CRASH_API
+                + "datastore_search?"
+                + urlencode(
+                    {
+                        "resource_id": RESOURCE,
+                        "filters": json.dumps(filters),
+                        "sort": "_id asc",
+                        "offset": offset,
+                        "limit": limit,
+                    }
+                ),
+            )
+            count = len(result.get("result", {}).get("records", []))
+            print(f"Saved {prefix} offset {offset}: {count} rows", flush=True)
+            return result
+
+        return page
+
+    metadata = save("crash_metadata.json", dataset_url(CRASHES))
+    rows = collect_pages(pages("crashes"))
+    after = save("crash_metadata_after.json", dataset_url(CRASHES))
+    verify_resource_version(crash_resource(metadata), crash_resource(after))
+    verify_page_content(rows, collect_pages(pages("verify")))
+    confirmed = save("crash_metadata_confirmed.json", dataset_url(CRASHES))
+    verify_resource_version(crash_resource(metadata), crash_resource(confirmed))
+    return rows, metadata
+
+
+def crash_resource(metadata):
+    return next(r for r in metadata["result"]["resources"] if r["id"] == RESOURCE)
+
+
+def snapshot_id(sources):
+    return hashlib.sha256("".join(s["sha256"] for s in sources).encode()).hexdigest()[:16]
+
+
+def snapshot_manifest(rows, metadata, sources):
+    return {
+        "snapshot_id": snapshot_id(sources),
+        "resource_id": RESOURCE,
+        "row_count": len(rows),
+        "crash_crs": "EPSG:7844",
+        "consistency_check": "two matching complete sorted passes and stable resource metadata; not a transactional snapshot",
+        "publisher": "Queensland Government",
+        "crash_licence": metadata["result"].get("license_title"),
+        "sources": sources,
+    }
+
+
+def acquire(root):
+    """Save the source's current data in a new raw folder. Nothing else is written."""
+    raw = root / "data/raw" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    raw.mkdir(parents=True, exist_ok=False)
+    sources = []
+    save = recorder(raw, sources)
+    rows, metadata = download_crashes(save, {"Loc_Local_Government_Area": "Gold Coast City"})
     save("boundary_metadata.json", BOUNDARY + "?f=pjson")
     # Native ArcGIS service is Web Mercator; request explicit GDA2020 output.
     boundary = save(
@@ -130,29 +141,12 @@ def acquire(root):
     )
     if boundary.get("exceededTransferLimit") or len(boundary.get("features", [])) != 1:
         raise ValueError("expected exactly one official LGA polygon")
-    save(
-        "boundary_licence.json",
-        CRASH_API
-        + "package_show?"
-        + urlencode({"id": "local-government-area-boundaries-queensland"}),
-    )
-    snapshot = hashlib.sha256("".join(s["sha256"] for s in sources).encode()).hexdigest()[:16]
+    save("boundary_licence.json", dataset_url("local-government-area-boundaries-queensland"))
     dump(
         raw / "manifest.json",
-        {
-            "snapshot_id": snapshot,
-            "resource_id": RESOURCE,
-            "row_count": len(rows),
-            "crash_crs": "EPSG:7844",
-            "boundary_requested_crs": "EPSG:7844",
-            "consistency_check": "two matching complete sorted passes and stable resource metadata; not a transactional snapshot",
-            "publisher": "Queensland Government",
-            "crash_licence": metadata["result"].get("license_title"),
-            "sources": sources,
-        },
+        snapshot_manifest(rows, metadata, sources) | {"boundary_requested_crs": "EPSG:7844"},
     )
-    rebuild(root, raw)
-    print(raw, flush=True)
+    print(f"Saved {raw}. The published snapshot is unchanged.", flush=True)
     return raw
 
 
@@ -178,8 +172,7 @@ def read_snapshot(raw):
     for source in sources:
         if hashlib.sha256((raw / source["file"]).read_bytes()).hexdigest() != source["sha256"]:
             raise ValueError("snapshot hash mismatch")
-    identity = hashlib.sha256("".join(s["sha256"] for s in sources).encode()).hexdigest()[:16]
-    if identity != manifest["snapshot_id"]:
+    if snapshot_id(sources) != manifest["snapshot_id"]:
         raise ValueError("snapshot identity mismatch")
     pages = sorted(n for n in names if n.startswith("crashes_") and n.endswith(".json"))
     if {p.name for p in raw.glob("crashes_*.json")} != set(pages):
@@ -209,7 +202,15 @@ def read_snapshot(raw):
 
 
 def rebuild(root, raw):
+    """Clean one saved snapshot. Refuses any but the published one, before writing anything."""
     manifest, rows = read_snapshot(raw)
+    freeze = root / "evidence/freeze.json"
+    if freeze.exists():
+        published = json.loads(freeze.read_text())["contract"]["snapshot_id"]
+        if manifest["snapshot_id"] != published:
+            raise ValueError(
+                f"the published results use snapshot {published}, not {manifest['snapshot_id']}"
+            )
     good, bad, quality = validate(rows)
     out = root / "data/curated"
     out.mkdir(exist_ok=True)

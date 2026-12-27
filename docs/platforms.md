@@ -29,6 +29,8 @@ Times city average = DIVIDE([Top 20 capture], [Top 20 area share])
 
 `in_top20` is a Yes/No column rather than a test on the rank, because DAX treats a blank rank as 0, so `rank <= 20` would also pick up every unranked square.
 
+`Times city average` compares by area, and the city's area includes open water and national park. Against only the squares that had any casualty crash in 2020–2023, the 2024 figure is about 5 times, not 22.6 ([methods](methods.md#road-names-road-managers-and-concentration)).
+
 The full model, with every measure and the Power Query steps, is in [`powerbi/model.tmdl`](../powerbi/model.tmdl). TMDL is Power BI's text format for a model. This copy was scripted from the live model, with Power BI's automatic date tables and internal IDs removed.
 
 **Numbers check.** The report matches the Python results. All years: 8,142 casualty crashes, 3,407 serious crashes and 4,079 people killed or hospitalised. 2024: 1,688 / 695 / 818, with 55 of the 695 serious crashes (7.9%) in the top 20 squares, 22.6 times their share of the city's area.

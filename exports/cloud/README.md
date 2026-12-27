@@ -2,7 +2,7 @@
 
 Snapshot `8c293a52745057c4`, verified 5 October 2026. Data © State of Queensland, used under CC BY 4.0. This independent analysis does not imply City or TMR endorsement. Exact source provenance is included in the project's source manifest and frozen input release.
 
-These are the exact public CSVs used in the executed account checks. They contain no user credentials.
+These are the exact public CSVs used in the executed account checks. They contain no user credentials. `src/transport/cloud_export.py` writes the three CSVs and `load-manifest.json` from the pipeline's tables, and a rebuild gives the same bytes.
 
 1. In the existing BigQuery sandbox, use dataset `transport_evidence` in `australia-southeast1`. Check whether each table still exists before uploading; the dataset's observed default expiry is 60 days.
 2. Create missing `monthly`, `events` and `cells` tables from the matching CSV. Paste its `*-schema.json` into **Edit as text**, skip one header row, and leave allowed errors at zero. Do not enable billing, streaming or a trial.

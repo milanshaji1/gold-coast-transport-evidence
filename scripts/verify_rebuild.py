@@ -14,8 +14,29 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 
 
+# Written by hand or kept from the BigQuery run. Everything else in exports/ is generated.
+NOT_GENERATED = [
+    "exports/cloud/README.md",
+    "exports/cloud/*-schema.json",
+    "exports/cloud/platform-verification.json",
+    "exports/cloud/power-query-import.m",
+    "exports/cloud/spatial-result.txt",
+    "exports/cloud/verified-spatial-reconciliation.sql",
+]
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def generated_files():
+    """Every published data file that the code writes."""
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "exports", "site/data"], cwd=root, text=True
+    ).splitlines()
+    return [
+        name for name in tracked if not any(Path(name).match(kept) for kept in NOT_GENERATED)
+    ] + ["evidence/sensitivity.json"]
 
 
 release_info = json.loads((root / "evidence/release.json").read_text())
@@ -32,6 +53,10 @@ with tempfile.TemporaryDirectory(prefix="transport-clean-rebuild-") as td:
     for archive in (code, release):
         with tarfile.open(archive) as tf:
             tf.extractall(target, filter="data")
+    # The rebuild has to write these itself: a copy left in place would always match.
+    published = generated_files()
+    for name in published:
+        (target / name).unlink()
     env = dict(os.environ, PYTHONPATH=str(target / "src"))
     commands = [
         ["-m", "transport.acquire", (target / "evidence/snapshot-path.txt").read_text().strip()],
@@ -39,6 +64,8 @@ with tempfile.TemporaryDirectory(prefix="transport-clean-rebuild-") as td:
         ["-m", "transport.pipeline", "evaluate"],
         ["-m", "transport.map_layers"],
         ["-m", "transport.roads"],
+        ["-m", "transport.cloud_export"],
+        ["-m", "transport.sensitivity"],
         ["-m", "transport.exports"],
     ]
     executions = []
@@ -65,12 +92,11 @@ with tempfile.TemporaryDirectory(prefix="transport-clean-rebuild-") as td:
     if not same:
         raise ValueError("rebuilt result differs from historical result")
     compared = {
-        p.name: sha(p) == sha(target / "site/data" / p.name)
-        for p in (root / "site/data").iterdir()
-        if p.is_file()
+        name: (target / name).is_file() and sha(root / name) == sha(target / name)
+        for name in published
     }
     if not all(compared.values()):
-        raise ValueError(f"public exports differ: {compared}")
+        raise ValueError(f"published files differ: {[n for n, ok in compared.items() if not ok]}")
     report = {
         "status": "passed",
         "recorded_utc": datetime.now(UTC).isoformat(),
@@ -81,7 +107,7 @@ with tempfile.TemporaryDirectory(prefix="transport-clean-rebuild-") as td:
         "release_sha256": sha(release),
         "result_sha256": sha(target / "evidence/results.json"),
         "same_as_recorded": same,
-        "site_exports_identical": compared,
+        "files_identical": compared,
         "commands": executions,
         "scope": "Fresh code extraction and frozen data archive, existing pinned runtime reused; no upstream network calls. Raw hashes, curated data, frozen settings and results checked for equality. The original download was a single pass.",
     }
