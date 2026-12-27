@@ -1,16 +1,11 @@
+# Once a month, open a pull request if a newer version of a GitHub action is out.
+# Package versions stay as they are pinned until there is a reason to change them.
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: /
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: monthly
-    groups:
-      python:
-        patterns: ["*"]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
+      interval: "monthly"
     groups:
       actions:
         patterns: ["*"]
