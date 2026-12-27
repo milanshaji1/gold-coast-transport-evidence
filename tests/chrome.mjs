@@ -120,6 +120,8 @@ async function openPage(port, url, { width = 1280, height = 900, touch = false, 
 
   const mouse = (type, x, y) =>
     send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+  // Chrome also has ready-made gestures, but on Linux they end without the page noticing them.
+  const touches = (type, ...touchPoints) => send("Input.dispatchTouchEvent", { type, touchPoints });
   return {
     run,
     until,
@@ -151,8 +153,15 @@ async function openPage(port, url, { width = 1280, height = 900, touch = false, 
       await mouse("mousePressed", x, y);
       await mouse("mouseReleased", x, y);
     },
-    tap: (x, y) => send("Input.synthesizeTapGesture", { x, y, gestureSourceType: "touch" }),
-    swipe: (x, y, yDistance) =>
-      send("Input.synthesizeScrollGesture", { x, y, yDistance, gestureSourceType: "touch" }),
+    async tap(x, y) {
+      await touches("touchStart", { x, y });
+      await touches("touchEnd");
+    },
+    async swipe(x, y, yDistance) {
+      await touches("touchStart", { x, y });
+      for (let step = 1; step <= 10; step++)
+        await touches("touchMove", { x, y: y + (yDistance * step) / 10 });
+      await touches("touchEnd");
+    },
   };
 }
