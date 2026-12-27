@@ -52,6 +52,12 @@ def test_the_published_file_is_what_the_code_writes(published):
     assert sensitivity.run(ROOT) == published
 
 
+def test_p_values_are_rounded_so_every_computer_writes_the_same_file(published):
+    # The last digits that SciPy returns are different on a Mac and on GitHub's Linux machines.
+    for row in published["all_casualty_ranking"]["over_all_years"]:
+        assert row["p_value"] == round(row["p_value"], 4)
+
+
 def test_tie_ranges_cover_every_possible_choice(published, all_years):
     checked = 0
     for tie in published["ties"]:

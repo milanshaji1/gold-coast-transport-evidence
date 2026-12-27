@@ -79,7 +79,9 @@ def all_casualty_ranking(crashes):
         # Exact McNemar test: if the rankings were equally good, a crash that only one of them
         # catches would be as likely to belong to either.
         p_value = binomtest(only_one["all_casualty"], sum(only_one.values())).pvalue
-        over_all_years.append({"k": k, "caught_by_one_only": only_one, "p_value": float(p_value)})
+        # Rounded because SciPy's last digits depend on the computer.
+        p_value = round(float(p_value), 4)
+        over_all_years.append({"k": k, "caught_by_one_only": only_one, "p_value": p_value})
     return {"scores": scores, "over_all_years": over_all_years}
 
 

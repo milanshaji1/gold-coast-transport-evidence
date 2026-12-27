@@ -7,7 +7,7 @@
           "serious_only": 30
         },
         "k": 10,
-        "p_value": 0.5385827752459466
+        "p_value": 0.5386
       },
       {
         "caught_by_one_only": {
@@ -15,7 +15,7 @@
           "serious_only": 56
         },
         "k": 20,
-        "p_value": 0.5824937911572257
+        "p_value": 0.5825
       },
       {
         "caught_by_one_only": {
@@ -23,7 +23,7 @@
           "serious_only": 63
         },
         "k": 40,
-        "p_value": 0.23828700628615218
+        "p_value": 0.2383
       }
     ],
     "scores": [
